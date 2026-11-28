@@ -180,12 +180,12 @@ function renderOverview() {
   $('#alerts').innerHTML = alerts.map(a => `<div class="alert ${a[0]}" role="alert">${ic('alert')}<span>${esc(a[1])}</span></div>`).join('');
 
   // Only touch the DOM when the content really changes: re-creating the spinner restarts its CSS animation (looks jerky)
-  const taskKey = t && t.state === 'running' ? t.kind : '';
+  const taskKey = t && t.state === 'running' ? `${t.kind}:${t.game}` : '';
   const taskBox = $('#taskBox');
   if (taskBox.dataset.key !== taskKey) {
     taskBox.dataset.key = taskKey;
     taskBox.innerHTML = taskKey
-      ? `<div class="task" role="status"><span class="spin" aria-hidden="true"></span><strong>${taskKey === 'install' ? 'Đang cài Việt hóa…' : 'Đang gỡ Việt hóa…'}</strong></div>` : '';
+      ? `<div class="task" role="status"><span class="spin" aria-hidden="true"></span><div><strong>${t.kind === 'install' ? 'Đang cài Việt hóa…' : 'Đang gỡ Việt hóa…'}</strong><p class="muted task-step" id="taskStep">${esc(t.step || '')}</p></div></div>` : '';
   }
 
   // Step 1: the game folder - highlighted until the user has pointed the tool at the game
@@ -279,7 +279,11 @@ async function runTask(kind) {
     try { t = await api(`/tasks/${r.task}?since=${since}`); } catch (e) { setTimeout(poll, 800); return; }
     since = t.next;
     S.task.state = t.state;
-    if (t.state === 'running') { setTimeout(poll, 500); return; }          // nothing to redraw while it runs
+    if (t.logs.length) {                                                    // e.g. download progress
+      S.task.step = t.logs[t.logs.length - 1];
+      if (S.task.game === S.id && $('#taskStep')) $('#taskStep').textContent = S.task.step;
+    }
+    if (t.state === 'running') { setTimeout(poll, 500); return; }          // nothing else to redraw while it runs
     S.busy[g.id] = false;
     if (t.state === 'done') toast(kind === 'install' ? 'Đã Việt hóa xong. Mở game để chọn Tiếng Việt.' : 'Đã gỡ Việt hóa.');
     else { toast(t.error || 'Tác vụ thất bại.', true); }

@@ -51,6 +51,15 @@ class Plugin:
 
     def __init__(self, profile):
         self.profile = profile
+        self._data = None
+
+    # -- translation files (shipped with the app, or downloaded when the game is installed)
+    @property
+    def data(self):
+        if self._data is None:
+            from .. import gamedata
+            self._data = gamedata.for_profile(self.profile)
+        return self._data
 
     # -- discovery
     def exe_name(self):

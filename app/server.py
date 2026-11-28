@@ -128,7 +128,8 @@ def public_profile(p):
         "accent": p.get("accent", "#22C55E"), "summary": p.get("summary", ""),
         "how_to": p.get("how_to", []), "notes": p.get("notes", []),
         "builtin": p["_builtin"], "game_dir": d, "steam_appid": p.get("steam_appid", ""),
-        "stats": t.stats(), "options": p.get("options", {}),
+        # a released app has no translation table: the numbers come with the package description
+        "stats": pl.data.stats() or t.stats(), "options": p.get("options", {}),
         "has_art": bool(registry.steam_art(p.get("steam_appid"), "hero")
                         or registry.steam_art(p.get("steam_appid"), "capsule")),
     }
@@ -236,7 +237,7 @@ class Api:
             cols["stats"] = tbl.stats()
             return cols
         if method == "GET" and rest == ["summary"]:
-            return {"stats": tbl.stats(), "groups": tbl.groups()}
+            return {"stats": pl.data.stats() or tbl.stats(), "groups": tbl.groups()}
         if method == "PUT" and rest == ["strings"]:
             n = tbl.update(body.get("changes", {}))
             return {"saved": n, "stats": tbl.stats()}
@@ -506,9 +507,15 @@ def selftest(out_path):
 
     def game(p):
         info = public_profile(p)
+        package = plugin_for(p).data.meta
         data = os.path.join(p["_dir"], "data")
         files = sorted(os.listdir(data)) if os.path.isdir(data) else []
-        return {"stats": info["stats"], "data_files": files, "found": bool(info["game_dir"])}
+        out = {"stats": info["stats"], "found": bool(info["game_dir"])}
+        if package:
+            out["package"] = {"asset": package["asset"], "size": package["size"], "files": sorted(package["files"])}
+        else:
+            out["data_files"] = files
+        return out
 
     for p in registry.list_profiles():
         check("games", p["id"], lambda: game(p))

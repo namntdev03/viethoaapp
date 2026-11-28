@@ -51,11 +51,15 @@ class Plugin(Base):
             raise PatchError(str(e))
 
     def install(self, game_dir, log):
+        table = engine.TRANSLATION_CSV
         try:
-            engine.apply_patch(game_dir, log=log)
+            with self.data.folder(log) as folder:        # the translation table the engine reads while patching
+                engine.TRANSLATION_CSV = os.path.join(folder, os.path.basename(table))
+                engine.apply_patch(game_dir, log=log)
         except engine.PatchError as e:
             raise PatchError(str(e))
         finally:
+            engine.TRANSLATION_CSV = table
             self._cache = None
 
     def restore(self, game_dir, log):

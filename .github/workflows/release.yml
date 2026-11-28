@@ -37,8 +37,8 @@ jobs:
       - name: Kiểm thử
         run: python -m unittest discover -s tests
 
-      - name: Build và đóng gói
-        run: python tools/build_app.py --repo $env:GITHUB_REPOSITORY --package
+      - name: Build và đóng gói (app riêng, dữ liệu mỗi game một gói)
+        run: python tools/build_app.py --repo $env:GITHUB_REPOSITORY --package --split
 
       - name: Bản vừa build tự kiểm tra
         run: |
@@ -50,4 +50,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create $env:GITHUB_REF_NAME "dist/VietHoaGame-$env:VERSION.zip" "dist/VietHoaGame-$env:VERSION.zip.sha256" --title "VietHoaGame $env:VERSION" --generate-notes --verify-tag
+          $files = @("dist/VietHoaGame-$env:VERSION.zip", "dist/VietHoaGame-$env:VERSION.zip.sha256")
+          $files += @(Get-ChildItem dist/packages/*.tar.xz | ForEach-Object { $_.FullName })
+          gh release create $env:GITHUB_REF_NAME $files --title "VietHoaGame $env:VERSION" --generate-notes --verify-tag

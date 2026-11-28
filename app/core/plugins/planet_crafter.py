@@ -80,7 +80,6 @@ class Plugin(Base):
     def __init__(self, profile):
         super().__init__(profile)
         self.state_dir = os.path.join(paths.STATE_ROOT, "state", profile["id"])
-        self.data_dir = os.path.join(profile["_dir"], "data")
 
     def asset(self, game_dir):
         return os.path.join(game_dir, DATA, ASSET)
@@ -97,11 +96,13 @@ class Plugin(Base):
         except Exception:
             return None
 
-    def _table(self):
-        p = os.path.join(self.data_dir, TABLE)
-        if not os.path.isfile(p):
-            raise PatchError(f"Thiếu dữ liệu Việt hóa: {TABLE}")
-        return open(p, "rb").read()
+    def _table(self, log):
+        with self.data.folder(log) as folder:
+            p = os.path.join(folder, "data", TABLE)
+            if not os.path.isfile(p):
+                raise PatchError(f"Thiếu dữ liệu Việt hóa: {TABLE}")
+            with open(p, "rb") as f:
+                return f.read()
 
     # --------------------------------------------------------------- status
     def status(self, game_dir):
@@ -112,11 +113,8 @@ class Plugin(Base):
                 cur = hashlib.sha256(_script(f, e)).hexdigest()
         except PatchError as ex:
             return {"state": "clean", "detail": "Chưa Việt hóa", "note": str(ex), "build": build}
-        try:
-            ours = hashlib.sha256(self._table()).hexdigest()
-        except PatchError:
-            ours = None
-        if ours and cur == ours:
+        ours = self.data.info("data/" + TABLE)
+        if ours and cur == ours[1]:
             return {"state": "patched", "detail": "Đã Việt hóa", "note": "", "build": build}
         note = ""
         if self._journal():
@@ -127,12 +125,12 @@ class Plugin(Base):
     def install(self, game_dir, log):
         if self.running():
             raise PatchError("Game đang chạy. Hãy thoát game rồi thử lại.")
-        text = self._table()
         path = self.asset(game_dir)
         st = self.status(game_dir)
         if st["state"] == "patched":
             log("Đã Việt hóa rồi, không cần cài lại.")
             return
+        text = self._table(log)                      # get the translation before touching the game
         os.makedirs(self.state_dir, exist_ok=True)
         jp = self._journal_path()
         old_j = self._journal()

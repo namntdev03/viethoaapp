@@ -206,6 +206,8 @@ html.shell .app { height: calc(100vh - var(--tb)); }
 .alert { display: flex; gap: 10px; padding: 13px 16px; border-radius: 12px; background: var(--warn-bg); color: var(--warn); font-size: 13.5px; }
 .alert.bad { background: var(--danger-bg); color: var(--danger); }
 .task { display: flex; gap: 14px; align-items: center; padding: 14px 16px; background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; }
+.task-step { font-size: 13px; }
+.task-step:empty { display: none; }
 .spin { width: 20px; height: 20px; border: 2.5px solid var(--border-strong); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; flex: none; will-change: transform; }
 @keyframes spin { to { transform: rotate(360deg); } }
 

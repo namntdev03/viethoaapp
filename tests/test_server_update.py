@@ -100,5 +100,21 @@ class UpdateApi(unittest.TestCase):
             self.finish(task_id)
 
 
+class ReleasedApp(unittest.TestCase):
+    """A released app has no translation table or data files, only package.json."""
+
+    def test_progress_numbers_come_from_the_package_description(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "package.json"), "w", encoding="utf-8") as f:
+                json.dump({"asset": "game-demo.tar.xz", "sha256": "0" * 64, "size": 1,
+                           "files": {}, "stats": {"total": 7, "done": 5}}, f)
+            profile = {"id": "released-demo", "name": "Demo", "plugin": "under_the_waves", "_dir": d,
+                       "_builtin": True}
+            out = server.public_profile(profile)
+        self.assertEqual(out["stats"], {"total": 7, "done": 5})
+        server._plugin_cache.pop("released-demo", None)
+        server._tables.pop("released-demo", None)
+
+
 if __name__ == "__main__":
     unittest.main()

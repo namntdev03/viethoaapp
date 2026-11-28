@@ -22,10 +22,6 @@ class Plugin(Base):
     id = "grounded"
     label = "Grounded (Unreal IoStore)"
 
-    def __init__(self, profile):
-        super().__init__(profile)
-        self.data_dir = os.path.join(profile["_dir"], "data")
-
     def paks(self, game_dir):
         return os.path.join(game_dir, PAKS)
 
@@ -46,9 +42,8 @@ class Plugin(Base):
                 same = False
                 continue
             have += 1
-            src = os.path.join(self.data_dir, name)
-            if not os.path.isfile(src) or os.path.getsize(src) != os.path.getsize(dst) \
-                    or cached_sha256(src) != cached_sha256(dst):
+            ours = self.data.info("data/" + name)
+            if not ours or ours[0] != os.path.getsize(dst) or ours[1] != cached_sha256(dst):
                 same = False
         return have, same
 
@@ -66,18 +61,22 @@ class Plugin(Base):
     def install(self, game_dir, log):
         if self.running():
             raise PatchError("Game đang chạy. Hãy thoát game rồi thử lại.")
-        for name in FILES:
-            if not os.path.isfile(os.path.join(self.data_dir, name)):
-                raise PatchError(f"Thiếu dữ liệu Việt hóa: {name}")
-        paks = self.paks(game_dir)
         have, same = self._ours(game_dir)
         if have == len(FILES) and same:
             log("Đã Việt hóa rồi, không cần cài lại.")
             return
+        with self.data.folder(log) as folder:
+            self._copy(os.path.join(folder, "data"), self.paks(game_dir), log)
+        log("Xong! Mở game, để ngôn ngữ English (US) để thấy bản Việt hóa.")
+
+    def _copy(self, data_dir, paks, log):
+        for name in FILES:
+            if not os.path.isfile(os.path.join(data_dir, name)):
+                raise PatchError(f"Thiếu dữ liệu Việt hóa: {name}")
         done = []
         try:
             for name in FILES:
-                src = os.path.join(self.data_dir, name)
+                src = os.path.join(data_dir, name)
                 dst = os.path.join(paks, name)
                 log(f"Chép {name} ({os.path.getsize(src) // 1024} KB)…")
                 tmp = dst + ".tmp"
@@ -99,7 +98,6 @@ class Plugin(Base):
                 except OSError:
                     pass
             raise PatchError(str(e)) if not isinstance(e, PatchError) else e
-        log("Xong! Mở game, để ngôn ngữ English (US) để thấy bản Việt hóa.")
 
     # -------------------------------------------------------------- restore
     def restore(self, game_dir, log):

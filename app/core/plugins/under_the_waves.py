@@ -22,10 +22,6 @@ class Plugin(Base):
     id = "under_the_waves"
     label = "Under The Waves (Unreal pak)"
 
-    def __init__(self, profile):
-        super().__init__(profile)
-        self.source = os.path.join(profile["_dir"], "data", NAME)
-
     def paks(self, game_dir):
         return os.path.join(game_dir, PAKS)
 
@@ -42,8 +38,8 @@ class Plugin(Base):
         dst = os.path.join(self.paks(game_dir), NAME)
         if not os.path.isfile(dst):
             return False, False
-        same = os.path.isfile(self.source) and os.path.getsize(self.source) == os.path.getsize(dst) \
-            and cached_sha256(self.source) == cached_sha256(dst)
+        ours = self.data.info("data/" + NAME)
+        same = bool(ours) and ours[0] == os.path.getsize(dst) and ours[1] == cached_sha256(dst)
         return True, same
 
     def status(self, game_dir):
@@ -58,29 +54,32 @@ class Plugin(Base):
     def install(self, game_dir, log):
         if self.running():
             raise PatchError("Game đang chạy. Hãy thoát game rồi thử lại.")
-        if not os.path.isfile(self.source):
-            raise PatchError(f"Thiếu dữ liệu Việt hóa: {NAME}")
         if self._installed(game_dir)[1]:
             log("Đã Việt hóa rồi, không cần cài lại.")
             return
-        dst = os.path.join(self.paks(game_dir), NAME)
+        with self.data.folder(log) as folder:
+            self._copy(os.path.join(folder, "data", NAME), os.path.join(self.paks(game_dir), NAME), log)
+        log("Xong! Mở game, để ngôn ngữ chữ là English để thấy bản Việt hóa.")
+
+    def _copy(self, source, dst, log):
+        if not os.path.isfile(source):
+            raise PatchError(f"Thiếu dữ liệu Việt hóa: {NAME}")
         tmp = dst + ".tmp"
-        log(f"Chép {NAME} ({os.path.getsize(self.source) // 1024} KB)…")
+        log(f"Chép {NAME} ({os.path.getsize(source) // 1024} KB)…")
         try:
-            with open(self.source, "rb") as a, open(tmp, "wb") as b:
+            with open(source, "rb") as a, open(tmp, "wb") as b:
                 while True:
                     chunk = a.read(1 << 22)
                     if not chunk:
                         break
                     b.write(chunk)
-            if os.path.getsize(tmp) != os.path.getsize(self.source):
+            if os.path.getsize(tmp) != os.path.getsize(source):
                 raise PatchError(f"Chép {NAME} không đủ dung lượng.")
             os.replace(tmp, dst)
         except Exception as e:
             if os.path.isfile(tmp):
                 os.remove(tmp)
             raise e if isinstance(e, PatchError) else PatchError(str(e))
-        log("Xong! Mở game, để ngôn ngữ chữ là English để thấy bản Việt hóa.")
 
     # -------------------------------------------------------------- restore
     def restore(self, game_dir, log):

@@ -28,7 +28,6 @@ class Plugin(Base):
     def __init__(self, profile):
         super().__init__(profile)
         self.state_dir = os.path.join(paths.STATE_ROOT, "state", profile["id"])
-        self.data_dir = os.path.join(profile["_dir"], "data")
         self._md5 = None
 
     # ---------------------------------------------------------------- paths
@@ -95,9 +94,14 @@ class Plugin(Base):
         if os.path.getsize(dat) != ORIG_SIZE or self._md5_of(dat, log) != ORIG_MD5:
             raise PatchError("DS2DAT0.DAT không phải bản gốc mà bản Việt hóa này được làm cho. "
                              "Hãy xác minh tệp game trên Steam rồi cài lại.")
-        for idx in ENTRIES:
-            if not os.path.isfile(os.path.join(self.data_dir, FILES[idx])):
-                raise PatchError(f"Thiếu dữ liệu Việt hóa: {FILES[idx]}")
+        with self.data.folder(log) as folder:            # get the translation before touching the game
+            containers = {}
+            for idx in ENTRIES:
+                source = os.path.join(folder, "data", FILES[idx])
+                if not os.path.isfile(source):
+                    raise PatchError(f"Thiếu dữ liệu Việt hóa: {FILES[idx]}")
+                with open(source, "rb") as f:
+                    containers[idx] = f.read()
         os.makedirs(self.state_dir, exist_ok=True)
         for idx in ENTRIES:
             if os.path.exists(self._journal(idx)):
@@ -106,7 +110,7 @@ class Plugin(Base):
             entries = {}
             labels = {618: "font chữ (có dấu tiếng Việt)", 1796: "văn bản tiếng Việt"}
             for idx in ENTRIES:
-                data = open(os.path.join(self.data_dir, FILES[idx]), "rb").read()
+                data = containers[idx]
                 log(f"Ghi {labels[idx]} ({len(data) // 1024} KB)…")
                 off, _ = ds2lib.patch_entry(dat, idx, data, self._journal(idx))
                 entries[str(idx)] = off
