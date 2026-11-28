@@ -1,0 +1,21 @@
+{
+  "id": "leaf-it-alone",
+  "name": "Leaf it Alone",
+  "plugin": "leaf_it_alone",
+  "steam_appid": "3981100",
+  "install_dir": "Leaf it Alone",
+  "exe": "Leaf it Alone.exe",
+  "translation": "strings_vi.csv",
+  "accent": "#E9994E",
+  "summary": "Game dọn lá thư giãn của Eternity (Unity 6, IL2CPP).",
+  "how_to": [
+    "Thoát game rồi bấm “Cài Việt hóa”.",
+    "Mở game, vào Settings › General › Language.",
+    "Chọn “Tiếng Việt” rồi bấm Apply."
+  ],
+  "notes": [
+    "Bản Việt hóa dùng chỗ của tiếng Séc (Czech) trong game.",
+    "Chỉ thay chữ và lá cờ ngôn ngữ; không đụng tới file lưu game, tiến trình, thành tựu hay lối chơi.",
+    "Nếu Steam cập nhật hoặc xác minh tệp game, hãy bấm cài lại."
+  ]
+}

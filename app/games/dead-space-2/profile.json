@@ -1,0 +1,22 @@
+{
+  "id": "dead-space-2",
+  "name": "Dead Space 2",
+  "plugin": "dead_space_2",
+  "steam_appid": "47780",
+  "install_dir": "Dead Space 2",
+  "exe": "deadspace2.exe",
+  "translation": "strings_vi.csv",
+  "accent": "#38A9E6",
+  "summary": "Kinh dị sinh tồn không gian của Visceral Games (bản PC Steam).",
+  "how_to": [
+    "Thoát game rồi bấm “Cài Việt hóa”.",
+    "Mở game: menu và toàn bộ chữ trong game sẽ hiện tiếng Việt, không cần chọn ngôn ngữ."
+  ],
+  "notes": [
+    "Dịch ~6.200 chuỗi (menu, thoại, mô tả, nhật ký văn bản) và thêm chữ có dấu vào font của game.",
+    "Phụ đề của các bản ghi âm (audio log) vẫn là tiếng Anh.",
+    "Chỉ thay chữ và font; không đụng tới file lưu game, tiến trình, thành tựu hay lối chơi.",
+    "Cài đặt chỉ nối thêm dữ liệu vào cuối DS2DAT0.DAT và có nhật ký để gỡ về đúng bản gốc.",
+    "Nếu Steam cập nhật hoặc xác minh tệp game, hãy bấm cài lại."
+  ]
+}

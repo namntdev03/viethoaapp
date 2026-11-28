@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="VietHoaGame">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ADE80"/><stop offset="1" stop-color="#047857"/></linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FEF08A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+    <radialGradient id="h"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <clipPath id="c"><rect x="4" y="4" width="120" height="120" rx="30"/></clipPath>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#g)"/>
+  <circle clip-path="url(#c)" cx="36" cy="18" r="78" fill="url(#h)"/>
+  <path d="M32 38L56 91Q60.5 101 65 91L82 60" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="95.0,19.0 99.5,31.9 113.1,32.1 102.2,40.3 106.2,53.4 95.0,45.6 83.8,53.4 87.8,40.3 76.9,32.1 90.5,31.9" fill="url(#s)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

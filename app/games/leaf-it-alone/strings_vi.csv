@@ -1,0 +1,582 @@
+﻿term,english,vietnamese
+General/APPLY,Apply,Áp dụng
+General/ART_2D,UI/UX & 2D ART,UI/UX & ĐỒ HỌA 2D
+General/ART_3D,3D ART,ĐỒ HỌA 3D
+General/AUDIO_AMBIENT,Ambient,Môi trường
+General/AUDIO_AMBIENT_DESC,"Controls the volume of ambient sounds like wind, birds or background noises.","Điều chỉnh âm lượng âm thanh môi trường như tiếng gió, tiếng chim hay tiếng ồn xung quanh."
+General/AUDIO_MASTER,Master,Tổng thể
+General/AUDIO_MASTER_DESC,Controls the overall volume of the game.,Điều chỉnh âm lượng chung của trò chơi.
+General/AUDIO_MUSIC,Music,Nhạc
+General/AUDIO_MUSIC_DESC,Controls the volume of background music.,Điều chỉnh âm lượng nhạc nền.
+General/AUDIO_SOUNDS,Sounds,Hiệu ứng âm thanh
+General/AUDIO_SOUNDS_DESC,Controls the volume of gameplay sound effects.,Điều chỉnh âm lượng hiệu ứng âm thanh khi chơi.
+General/AUTOSAVE,Auto Save,Tự động lưu
+General/AUTOSAVE_DESC,Automatically saves game progress during play.,Tự động lưu tiến trình trò chơi trong lúc chơi.
+General/BACK,Back,Quay lại
+General/BRIGHTNESS,Brightness,Độ sáng
+General/BRIGHTNESS_DESC,Controls world scene brightness.,Điều chỉnh độ sáng của cảnh trong thế giới game.
+General/BUY,Buy,Mua
+General/CAMERA_FOV,Camera FOV,FOV camera
+General/CAMERA_FOV_DESC,Adjusts the camera field of view.,Điều chỉnh góc nhìn của camera.
+General/CONTINUE,Continue,Tiếp tục
+General/CREDITS,Credits,Đội ngũ
+General/CREDITS_DESC,people behind the pixels,những người đứng sau từng điểm ảnh
+General/DEFAULT,Default,Mặc định
+General/DELETE,Delete,Xóa
+General/DISPLAY_MODE,Display Mode,Chế độ hiển thị
+General/DISPLAY_MODE_BORDERLESS,Borderless,Không viền
+General/DISPLAY_MODE_FULLSCREEN,Fullscreen,Toàn màn hình
+General/DISPLAY_MODE_WINDOWED,Windowed,Cửa sổ
+General/EXIT,Exit,Thoát
+General/INVERT_X_AXIS,Invert X Axis,Đảo trục X
+General/INVERT_Y_AXIS,Invert Y Axis,Đảo trục Y
+General/JOURNAL_OBJECTIVES_DESC,"One at a time, as my mom likes to say","Từng việc một, như mẹ tôi vẫn hay nói"
+General/JOURNAL_OBJECTIVES_TITLE,Objectives,Nhiệm vụ
+General/JOURNAL_TAB_COLLECTION,Collection,Bộ sưu tập
+General/JOURNAL_TAB_JOURNAL,Journal,Nhật ký
+General/JOURNAL_TAB_TIPS,Tips,Mẹo
+General/JOURNAL_TAB_UPGRADES,Upgrades,Nâng cấp
+General/JOURNAL_TIPS_GARAGE_TITLE,Hooold and Run!,Giữ chắc rồi chạy!
+General/JOURNAL_TIPS_INLETS_DESC,"Let the inlets do the heavy <i>leafting</i> - they suck up nearby leaves and convert them into <color=#e3994e>Shekleaves</color>, the in-game currency. Use a rake or leaf blower to herd leaves into an inlet’s range, then watch your pockets grow.","Hãy để các cửa hút lá làm phần việc <i>nặng nhọc</i> - chúng hút lá ở gần và đổi thành <color=#e3994e>Xu Lá</color>, đơn vị tiền tệ trong game. Dùng cào hoặc máy thổi lá để dồn lá vào tầm hút của cửa, rồi xem túi tiền của bạn đầy lên."
+General/JOURNAL_TIPS_INLETS_TITLE,Your Glorious Companions!,Những người bạn đồng hành vĩ đại!
+General/JOURNAL_TIPS_LEAF_BAGS,Leaf Bag,Túi đựng lá
+General/JOURNAL_TIPS_SEALING_DESC,Pick up the leaves and dump them one by one or unlock the bag tying ability by cleaning up the entire porch and throw it all at once!,"Nhặt lá rồi đổ từng chiếc một, hoặc mở khóa khả năng buộc túi bằng cách dọn sạch cả hiên nhà để ném cả túi một lần!"
+General/JOURNAL_TIPS_SEALING_TITLE,To Seal or not to Seal...,Buộc hay không buộc...
+General/LANGUAGE,Language,Ngôn ngữ
+General/LEADERBOARD_CATEGORY,Category,Hạng mục
+General/LEADERBOARD_FRIENDS,Friends Only,Chỉ bạn bè
+General/LEADERBOARD_GLOBAL_ALL_LEAVES,Leaves,Lá
+General/LEADERBOARD_GLOBAL_ALL_OBJECTIVES,Objectives,Nhiệm vụ
+General/LEADERBOARD_GLOBAL_ANY,Any,Bất kỳ
+General/LEADERBOARD_PLAYER,Player,Người chơi
+General/LEADERBOARD_RANK,Rank,Hạng
+General/LEADERBOARD_TIME,Time,Thời gian
+General/LOAD,Load,Tải
+General/LOAD_GAME,Load Game,Tải game
+General/LOAD_GAME_DESC,pick up right \n where you left off,tiếp tục ngay \n tại nơi bạn dừng lại
+General/MAX_FRAMERATE,Max Framerate,FPS tối đa
+General/MAX_FRAMERATE_DESC,Limits the maximum number of frames per second rendered.,Giới hạn số khung hình tối đa được vẽ mỗi giây.
+General/MIPMAP_EIGHTH,Eighth,Một phần tám
+General/MIPMAP_FULL,Full,Đầy đủ
+General/MIPMAP_HALF,Half,Một nửa
+General/MIPMAP_QUARTER,Quarter,Một phần tư
+General/NEW_GAME,New Game,Game mới
+General/NO,No,Không
+General/OPEN_SAVES_FOLDER_DESC,Open saves folder,Mở thư mục lưu game
+General/PROGRAMMERS,PROGRAMMING,LẬP TRÌNH
+General/QUALITY_HIGH,High,Cao
+General/QUALITY_LOW,Low,Thấp
+General/QUALITY_MEDIUM,Medium,Trung bình
+General/QUALITY_VERY_HIGH,Very High,Rất cao
+General/QUALITY_VERY_LOW,Very Low,Rất thấp
+General/RANKINGS,Rankings,Xếp hạng
+General/RANKINGS_DESC,not so alone \n as it appeared,không cô đơn \n như vẻ bề ngoài
+General/RENDER_SCALE,Render Scale,Tỷ lệ kết xuất
+General/RENDER_SCALE_DESC,"Adjust the internal rendering resolution. Lower values can boost performance at the cost of image sharpness, higher values improve clarity but will reduce FPS.","Điều chỉnh độ phân giải kết xuất bên trong. Giá trị thấp giúp tăng hiệu năng nhưng hình ảnh kém sắc nét, giá trị cao cho hình ảnh rõ hơn nhưng giảm FPS."
+General/RESOLUTION,Resolution,Độ phân giải
+General/RESUME,Resume,Tiếp tục
+General/SAVE,Save,Lưu
+General/SAVE_EXIT,Save & Exit,Lưu & Thoát
+General/SAVING,Saving,Đang lưu
+General/SENSITIVITY,Sensitivity,Độ nhạy
+General/SENSITIVITY_DESC,Changes how fast you can look around.,Thay đổi tốc độ nhìn xung quanh.
+General/SETTINGS,Settings,Cài đặt
+General/SETTINGS_AUDIO,Audio,Âm thanh
+General/SETTINGS_CONTROLS,Controls,Điều khiển
+General/SETTINGS_DESC,where chaos meets customization,nơi hỗn loạn gặp tùy biến
+General/SETTINGS_GAMEPAD,Gamepad,Tay cầm
+General/SETTINGS_GENERAL,General,Chung
+General/QUALITY_OFF,Off,Tắt
+General/SETTINGS_OFF,Off,Tắt
+General/SETTINGS_ON,On,Bật
+General/SETTINGS_VIDEO,Video,Hình ảnh
+General/SHADOW_QUALITY,Shadow Quality,Chất lượng bóng đổ
+General/SLOT_EMPTY,Empty,Trống
+General/SLOT_TITLE,Slot,Ô lưu
+General/SUMMARY,Summary,Tóm tắt
+General/SUMMARY_SUBJECT,Subject,Chủ đề
+General/TEAM,Team,Đội ngũ
+General/TEXTURE_RESOLUTION,Textures,Texture
+General/TEXTURE_RESOLUTION_DESC,Sets texture detail resolution.,Đặt độ phân giải chi tiết của texture.
+General/THATS_ME,That's me!,Là tôi đây!
+General/TRANSLATION,Translation,Dịch thuật
+General/TYPEWRITER_CONTINUE,Continue,Tiếp tục
+General/TYPEWRITER_INTRO_0,"Ahh, my head hurts so much!","Ahh, đầu mình đau quá!"
+General/TYPEWRITER_INTRO_1,I fell into a coma yet another time and doctors still can't figure out why...,Mình lại hôn mê thêm một lần nữa mà các bác sĩ vẫn không hiểu vì sao...
+General/TYPEWRITER_INTRO_2,And how come there are so many leaves in here again?!,Mà sao ở đây lại nhiều lá thế này nữa vậy?!
+General/TYPEWRITER_INTRO_3,Will I ever manage to clean up this cursed yard?,Liệu mình có bao giờ dọn xong cái sân bị nguyền rủa này không?
+General/UNLIMITED,Unlimited,Không giới hạn
+General/UNLOCKED,Unlocked,Đã mở khóa
+General/UPGRADE_SHOP,Upgrade Shop,Cửa hàng nâng cấp
+General/VSYNC,V-Sync,V-Sync
+General/VSYNC_DESC,Synchronizes the frame rate with the monitor refresh rate.,Đồng bộ tốc độ khung hình với tần số quét của màn hình.
+General/YES,Yes,Có
+General/MOTION_COMFORT,Motion Comfort,Giảm say chuyển động
+General/MOTION_COMFORT_DESC,Disables head bobbing and dynamic FOV changes while sprinting to help reduce motion sickness.,Tắt hiệu ứng lắc đầu và thay đổi FOV khi chạy nước rút để giảm chóng mặt.
+General/TIMER_MODE,Timer Mode,Chế độ bấm giờ
+General/TIMER_BEST_TIME,best time,thời gian tốt nhất
+General/SCENE_NAME_HOMETOWN,Hometown,Quê nhà
+General/SCENE_NAME_CASTLE,Castle,Lâu đài
+General/SCENE_NAME_SAKURA,Sakura,Sakura
+General/PLAY,Play,Chơi
+General/STORY_MODE_TAB_TITLE,"Ah, here we go again...","Ah, lại nữa rồi..."
+General/STORY_MODE_TAB_DESC,"The trees went all in this season! I thought that I've just cleaned it all up, though? Of course I did, I feel like it was yesterday...<br>Something doesn't line up here!","Mấy cái cây năm nay chơi lớn thật! Mà mình tưởng vừa dọn sạch hết rồi cơ mà? Chắc chắn là vậy, cứ như mới hôm qua...<br>Có gì đó không khớp ở đây!"
+General/CUSTOM_MODE_MAP_UNAVAILABLE,"To unlock custom mode for this map, you need to complete it in story mode first.","Để mở khóa chế độ tùy chỉnh cho bản đồ này, bạn cần hoàn thành nó trong chế độ cốt truyện trước."
+General/GAME_MODE_STORY,Story,Cốt truyện
+General/GAME_MODE_CUSTOM,Custom,Tùy chỉnh
+General/CONTROLS_REBINDING_PC_DESCRIPTION,Press any key to assign a new binding\nor press {0} to cancel,Nhấn phím bất kỳ để gán phím mới\nhoặc nhấn {0} để hủy
+General/CONTROLS_REBINDING_GAMEPAD_DESCRIPTION,Press any button to assign a new binding\nor press {0} to cancel,Nhấn nút bất kỳ để gán nút mới\nhoặc nhấn {0} để hủy
+General/CUSTOM_MODE_TAB_CONTENT_TITLE,Play by your own set of rules!,Chơi theo luật của riêng bạn!
+General/CUSTOM_MODE_RANKED_MODE_TOOLTIP,"Ignores any gameplay modifiers, lets you earn achievements and participate in the rankings.","Bỏ qua mọi tùy chỉnh lối chơi, cho phép nhận thành tựu và tham gia bảng xếp hạng."
+General/CUSTOM_MODE_RANKED_MODE,Ranked Mode,Chế độ xếp hạng
+General/CUSTOM_MODE_STARTING_MONEY,Starting Money,Tiền khởi đầu
+General/CUSTOM_MODE_INCOME_MULTIPLIER,Income Multiplier,Hệ số thu nhập
+General/CUSTOM_MODE_UNLOCK_ALL_REWARDS,All Area Rewards,Mọi phần thưởng khu vực
+General/CUSTOM_MODE_UNLOCK_ALL_UPGRADES,All Tool Upgrades,Mọi nâng cấp dụng cụ
+General/ABILITY_INPUT_TOGGLE,Ability Mode,Chế độ kỹ năng
+General/TOOL_INPUT_TOGGLE,Tool Mode,Chế độ dụng cụ
+General/HOLD_MODE,Hold,Giữ
+General/TOGGLE_MODE,Toggle,Bật/tắt
+General/REPAIR_COST,Repair cost,Chi phí sửa chữa
+General/RESTART,Restart,Chơi lại
+General/SENSITIVITY_MULTIPLIER,Sens. Multiplier,Hệ số độ nhạy
+General/ANTI_ALIASING,Anti-aliasing,Khử răng cưa
+General/LEAF_RENDERING,Leaf Rendering,Hiển thị lá
+General/LEAF_RENDERING_ALL,All,Tất cả
+General/LEAF_RENDERING_ONLY_SIMULATED,Only Simulated,Chỉ lá mô phỏng
+General/COLOR_BLINDNESS,Color Blindness,Mù màu
+General/COLOR_BLINDNESS_NONE,None,Không
+General/COLOR_BLINDNESS_TRITANOPIA,Tritanopia,Mù màu lam-vàng
+General/COLOR_BLINDNESS_PROTANOPIA,Protanopia,Mù màu đỏ
+General/COLOR_BLINDNESS_DEUTERANOPIA,Deuteranopia,Mù màu lục
+General/LEVEL_DRESIGN,Level Design,Thiết kế màn chơi
+General/QA,Quality Assurance,Đảm bảo chất lượng
+General/KEYBOARD,Keyboard,Bàn phím
+General/GAMEPAD,Gamepad,Tay cầm
+General/TYPEWRITER_SAKURA_INTRO_0,Can... somebody tell me...,Có... ai đó nói cho tôi biết...
+General/TYPEWRITER_SAKURA_INTRO_1,what's going on...?,chuyện gì đang xảy ra vậy...?
+General/TYPEWRITER_SAKURA_INTRO_2,Where am I?,Đây là đâu?
+General/CREDITS_THANKS,Thank you for playing!,Cảm ơn bạn đã chơi!
+General/CUSTOM_MODE_UNLOCKED,New map available in Custom Mode!,Bản đồ mới đã có trong Chế độ tùy chỉnh!
+General/NEW_OBJECTIVE,new objective,nhiệm vụ mới
+Actors/BIG_LEAF_BAG,Large Leaf Bag,Túi lá lớn
+Actors/BIG_LEAF_BAG_DESC,This oversized sack is favored by veteran gatherers. Carry heaps of leaves without breaking a sweat.,Chiếc bao khổng lồ này được dân thu gom lão luyện ưa chuộng. Mang cả đống lá mà không đổ giọt mồ hôi nào.
+Actors/BIG_LEAF_BAG_SUBTITLE,Yet not big enough to take for a reliable oxygen supply... what? ({0} leaves),Nhưng vẫn chưa đủ lớn để làm nguồn oxy đáng tin... gì cơ? ({0} lá)
+Actors/HAND,Hand,Tay
+Actors/INLET,Leaf Inlet,Cửa hút lá
+Actors/LEAF_BLOWER,Leaf Blower,Máy thổi lá
+Actors/LEAF_BLOWER_DESC,"Just aim, press, and watch the leaves scatter. It’s fast, loud, and way more satisfying than it probably should be. Great for clearing big areas quickly.","Chỉ cần nhắm, bấm và xem lá bay tứ tung. Nhanh, ồn và thỏa mãn hơn mức cần thiết. Rất hợp để dọn nhanh những khu vực rộng."
+Actors/LEAF_BLOWER_SUBTITLE,This thing’s a lot of fun,Món này vui lắm đấy
+Actors/MEDIUM_LEAF_BAG,Medium Leaf Bag,Túi lá vừa
+Actors/MEDIUM_LEAF_BAG_DESC,A spacious and sturdy bag once crafted by 17th-century monks at the foot of Mount Aural.,"Một chiếc túi rộng rãi và bền chắc, từng được các tu sĩ thế kỷ 17 dưới chân núi Aural chế tác."
+Actors/MEDIUM_LEAF_BAG_SUBTITLE,An average bag for average leaf enjoyers ({0} leaves),Chiếc túi bình thường cho người mê lá bình thường ({0} lá)
+Actors/RAKE,Rake,Cái cào
+Actors/RAKE_DESC,"You drag it around so the leaves stick to it, and eventually you've got a nice little pile going. It's slow, sure, but kind of relaxing - like a leaf therapy.","Bạn kéo nó đi để lá dính vào, và rồi cũng có một đống lá nho nhỏ. Chậm thật, nhưng khá thư giãn - như một liệu pháp lá."
+Actors/RAKE_SUBTITLE,It ain't the sharpest tool in the shed,Không phải dụng cụ sắc bén nhất trong nhà kho
+Actors/GIANT_LEAF_BAG,Giant Leaf Bag,Túi lá khổng lồ
+Actors/GIANT_LEAF_BAG_DESC,"Black hole took inspiration from it. It's so spacious, that it created its own microclimate inside.",Hố đen cũng lấy cảm hứng từ nó. Rộng đến mức bên trong đã tự tạo ra một vi khí hậu riêng.
+Actors/GIANT_LEAF_BAG_SUBTITLE,Or gym equipment at this point ({0} leaves),Hay dụng cụ tập gym thì đúng hơn ({0} lá)
+Actors/MINI_TRACTOR,Mini Tractor,Máy kéo mini
+Actors/MINI_TRACTOR_DESC,"Never ask a woman her age, a man his salary, and a mini tractor what it does with all those sucked up leaves.","Đừng bao giờ hỏi phụ nữ tuổi, hỏi đàn ông lương, và hỏi máy kéo mini xem nó làm gì với đống lá đã hút."
+Actors/MINI_TRACTOR_SUBTITLE,"Not as fast, but surely furious!","Không nhanh lắm, nhưng chắc chắn rất dữ dội!"
+Interactions/ACTIVATE,Activate,Kích hoạt
+Interactions/CLOSE_GARAGE,Close Garage,Đóng nhà xe
+Interactions/COLLECT,Collect,Thu thập
+Interactions/DUMP_LEAVES,Dump Leaves,Đổ lá
+Interactions/ENTER,Enter,Vào
+Interactions/GRAB,Grab,Nắm
+Interactions/INSPECT,Inspect,Xem xét
+Interactions/KICK,Kick,Đá
+Interactions/OPEN_GARAGE,Open Garage,Mở nhà xe
+Interactions/PICK_UP,Pick Up,Nhặt
+Interactions/PUNCH,Punch,Đấm
+Interactions/REPAIR,Repair,Sửa chữa
+Interactions/REST,Rest,Nghỉ ngơi
+Interactions/THROW,Throw,Ném
+Interactions/UNLOCK,Unlock,Mở khóa
+Interactions/RESET,Reset,Đặt lại
+Interactions/SOLVE,Solve,Giải
+Interactions/ARRANGE,Arrange,Sắp xếp
+Interactions/ASSEMBLE,Assemble,Lắp ráp
+Interactions/SORT_PETALS,Sort Petals,Phân loại cánh hoa
+Interactions/SHOOT_CROSSBOW,Shoot a Crossbow,Bắn nỏ
+Interactions/EQUIP,Equip,Trang bị
+Interactions/GET_ON,Get On,Lên xe
+Interactions/LIGHT_UP,Light Up,Thắp sáng
+Gameplay/AREA_BASEMENT,Basement,Tầng hầm
+Gameplay/AREA_COURT,Court,Sân thể thao
+Gameplay/AREA_DRIVEWAY,Driveway,Lối xe vào
+Gameplay/AREA_ENTRANCE,Entrance,Lối vào
+Gameplay/AREA_FRONTYARD,Frontyard,Sân trước
+Gameplay/AREA_GARAGE,Garage,Nhà xe
+Gameplay/AREA_GREENHOUSE,Greenhouse,Nhà kính
+Gameplay/AREA_GRILL,Grill,Khu nướng
+Gameplay/AREA_MAZE,Maze,Mê cung
+Gameplay/AREA_OTHER,Other,Khác
+Gameplay/AREA_POOL,Pool,Hồ bơi
+Gameplay/AREA_PORCH,Porch,Hiên nhà
+Gameplay/AREA_SHED,Shed,Nhà kho
+Gameplay/AREA_SWINGS,Swings,Xích đu
+Gameplay/GAME_FEATURE_GRILL,Grill,Khu nướng
+Gameplay/GAME_FEATURE_SECRET_ROOM,Secret Room,Phòng bí mật
+Gameplay/GAME_FEATURE_SHED_ROOF,Shed Roof,Mái nhà kho
+Gameplay/TOTAL_PROGRESS,Progress,Tiến độ
+Gameplay/VISIBILITY_ACTIVE,Current Area,Khu vực hiện tại
+Gameplay/VISIBILITY_ALL,All,Tất cả
+Gameplay/VISIBILITY_LOCKED,Locked,Đã khóa
+Gameplay/CLEANING_REWARDS,Cleaning Rewards,Phần thưởng dọn dẹp
+Gameplay/SCORE,Score,Điểm
+Gameplay/AREA_GATE,Gate,Cổng
+Gameplay/AREA_COURTYARD,Courtyard,Sân trong
+Gameplay/AREA_STAIRS,Stairs,Cầu thang
+Gameplay/AREA_LIBRARY,Library,Thư viện
+Gameplay/AREA_RANGE,Range,Trường bắn
+Gameplay/AREA_HALLWAY,Hallway,Hành lang
+Gameplay/AREA_FRESCO,Fresco,Bích họa
+Gameplay/AREA_DINETTE,Dinette,Phòng ăn nhỏ
+Gameplay/AREA_ARMORY,Armory,Kho vũ khí
+Gameplay/AREA_RUINS,Ruins,Tàn tích
+Gameplay/AREA_TERRACE,Terrace,Sân thượng
+Gameplay/AREA_LOVEGARDEN,Love Garden,Vườn tình yêu
+Gameplay/AREA_LABIRYNTH,Labyrinth,Mê cung
+Gameplay/AREA_LEAFGARDEN,Leaf Garden,Vườn lá
+Gameplay/AREA_THRONE,Throne Room,Phòng ngai vàng
+Gameplay/AREA_SHOP,Shop,Cửa hàng
+Gameplay/AREA_ALLEY,Alley,Ngõ nhỏ
+Gameplay/AREA_DOG_RUN,Dog Run,Khu chó chạy
+Gameplay/AREA_FOUNTAIN,Fountain,Đài phun nước
+Gameplay/AREA_GARDEN,Garden,Khu vườn
+Gameplay/AREA_HILL,Hill,Đồi
+Gameplay/AREA_LANTERNS,Lanterns,Đèn lồng
+Gameplay/AREA_OPEN_AIR,Open-air,Ngoài trời
+Gameplay/AREA_PICNIC,Picnic,Dã ngoại
+Gameplay/AREA_PLAYGROUND,Playground,Sân chơi
+Gameplay/AREA_SHRINES,Shrines,Đền thờ
+Gameplay/AREA_STATUES,Statues,Tượng
+Gameplay/AREA_TEMPLE,Temple,Ngôi đền
+Gameplay/AREA_TENNIS,Recreation,Khu giải trí
+Gameplay/AREA_PARK,Park,Công viên
+Gameplay/AREA_TREE,Ancient Tree,Cây cổ thụ
+Gameplay/AREA_SHRINES_AND_LANTERNS,Shrines & Lanterns,Đền thờ & Đèn lồng
+Upgrades/AIRSTREAM_WIDTH,Airstream Width,Độ rộng luồng gió
+Upgrades/AIRSTREAM_WIDTH_DESC,Increases blowing area of effect.,Tăng vùng ảnh hưởng của luồng thổi.
+Upgrades/AIR_SPREAD,Air Spread,Độ tán gió
+Upgrades/AIR_SPREAD_DESC,Improves the leaf blower's precision.,Cải thiện độ chính xác của máy thổi lá.
+Upgrades/AIR_SPREAD_FACTOR,Air Spread Factor,Hệ số tán gió
+Upgrades/FLUID_PICKER,Fluid Picker,Nhặt liền mạch
+Upgrades/FLUID_PICKER_DESC,Why click a hundred times when you can just hold the button?,Sao phải bấm cả trăm lần khi chỉ cần giữ nút?
+Upgrades/GREEDY_GRIP,Greedy Grasp,Nắm tham lam
+Upgrades/GREEDY_GRIP_DESC,Increases the number of leaves you can gather in one pickup.,Tăng số lá bạn gom được trong một lần nhặt.
+Upgrades/HANDLE_LENGTH,Handle Length,Độ dài cán
+Upgrades/HANDLE_LENGTH_DESC,Extends the usable range of the rake.,Mở rộng tầm sử dụng của cái cào.
+Upgrades/LEAF_STICKINESS,Leaf Stickiness,Độ dính của lá
+Upgrades/LEAF_STICKINESS_DESC,Improves how leaves follow the rake.,Cải thiện việc lá bám theo cái cào.
+Upgrades/LEAF_VALUE,Leaf Value,Giá trị lá
+Upgrades/MOVE_SPEED,Move Speed,Tốc độ di chuyển
+Upgrades/PICKUP_INTERVAL,Pickup Interval,Quãng nghỉ khi nhặt
+Upgrades/POWER,Power,Công suất
+Upgrades/POWER_DESC,Decreases the time required to blow the leaves off.,Giảm thời gian cần để thổi bay lá.
+Upgrades/QUICK_GRAB,Dexterity,Khéo tay
+Upgrades/QUICK_GRAB_DESC,Reduces the interval between picking up leaves.,Giảm khoảng cách giữa các lần nhặt lá.
+Upgrades/RAKING_DISTANCE,Raking Distance,Tầm cào
+Upgrades/SELECTION_CAPACITY,Hand Capacity,Sức chứa của tay
+Upgrades/SWEEP_WIDTH,Sweep Radius,Bán kính quét
+Upgrades/SWEEP_WIDTH_DESC,Makes the rake affect more leaves at once.,Giúp cái cào tác động lên nhiều lá cùng lúc.
+Upgrades/WARMUP_DURATION,Start-up Time,Thời gian khởi động
+Upgrades/USAGE_COOLDOWN,Usage Cooldown,Thời gian hồi
+Upgrades/RAKE_USAGE_COOLDOWN_DESC,Reduces the interval between rake swings.,Giảm khoảng cách giữa các lần vung cào.
+Upgrades/INLET_SUCTION_RANGE,Suction Range,Tầm hút
+Upgrades/INLET_SUCTION_RANGE_DESC,Leaf inlets increase their suction capabilities.,Các cửa hút lá tăng khả năng hút.
+Upgrades/BAG_TYING_TIME,Bag Tying Time,Thời gian buộc túi
+Upgrades/LEAF_DUMPING_TIME,Leaf Dumping Time,Thời gian đổ lá
+Upgrades/BAG_MASTER,Bag Master,Bậc thầy túi lá
+Upgrades/BAG_MASTER_DESC,Decreases bag tying and emptying times.,Giảm thời gian buộc túi và đổ túi.
+Upgrades/BAG_CAPACITY,Bag Capacity,Sức chứa túi
+Upgrades/BAG_CAPACITY_DESC,Increases the maximum number of leaves in a bag.,Tăng số lá tối đa trong một túi.
+Upgrades/SPRINT_SPEED,Sprint speed,Tốc độ chạy nước rút
+Upgrades/LEAF_SUCTION_RATE,Suction Rate,Tốc độ hút
+Upgrades/SUCTION_MODE,Suction Mode,Chế độ hút
+Upgrades/SUCTION_MODE_DESC,Unlocks an alternative leaf blower mode that inverts the air flow.,"Mở khóa chế độ thay thế của máy thổi lá, đảo ngược luồng khí."
+Upgrades/UNDERPRESSURE,Underpressure,Áp suất thấp
+Upgrades/UNDERPRESSURE_DESC,Increases the suction capabilities.,Tăng khả năng hút.
+Upgrades/TRACTOR_INLET_RANGE_DESC,Increases mini tractor's leaf inlet's suction capabilities.,Tăng khả năng hút của cửa hút lá trên máy kéo mini.
+Upgrades/TRACTOR_STARTUP_TIME,Turbo Starter,Khởi động turbo
+Upgrades/TRACTOR_STARTUP_TIME_DESC,Decreases engine's start-up time.,Giảm thời gian khởi động động cơ.
+Upgrades/TRACTOR_ACCELERATION,Carbon Parts,Linh kiện carbon
+Upgrades/TRACTOR_ACCELERATION_DESC,Makes the mini tractor reach the top speed quicker by reducing its mass.,Giúp máy kéo mini đạt tốc độ tối đa nhanh hơn nhờ giảm khối lượng.
+Upgrades/TRACTOR_TOP_SPEED,Chiptuning,Độ chip
+Upgrades/TRACTOR_TOP_SPEED_DESC,Lets the mini tractor go faster.,Giúp máy kéo mini chạy nhanh hơn.
+Upgrades/TRACTOR_STEERING,Power Steering,Trợ lực lái
+Upgrades/TRACTOR_STEERING_DESC,Enables the wheels to take sharper turns.,Giúp bánh xe vào cua gắt hơn.
+Upgrades/TRACTOR_SWIFT_MODE,Sport Mode,Chế độ thể thao
+Upgrades/TRACTOR_SWIFT_MODE_DESC,"Unlocks an alternative mode to drive faster, but with the leaf inlet being disabled.","Mở khóa chế độ lái nhanh hơn, nhưng cửa hút lá sẽ bị vô hiệu hóa."
+Upgrades/STARTUP_TIME,Start-up Time,Thời gian khởi động
+Upgrades/ACCELERATION,Acceleration,Gia tốc
+Upgrades/TOP_SPEED,Top Speed,Tốc độ tối đa
+Upgrades/STEERING,Wheel Turning,Độ bẻ lái
+Upgrades/STEERING_AT_TOP_SPEED,At Top Speed,Ở tốc độ tối đa
+Upgrades/UPGRADE_DISCOUNT,Upgrade Discount,Giảm giá nâng cấp
+Rewards/CROUCH_DESC,"Low position, high potential.","Tư thế thấp, tiềm năng cao."
+Rewards/CROUCH_EFFECT,Crouch Ability,Kỹ năng ngồi xổm
+Rewards/CROUCH_TITLE,Knee Day,Ngày tập đầu gối
+Rewards/GREENHOUSE_DESC,Plants like you now. Welcome to the greenhouse!,Giờ cây cối đã quý bạn. Chào mừng đến nhà kính!
+Rewards/GREENHOUSE_TITLE,Green Haven,Thiên đường xanh
+Rewards/GRILL_DESC,Or do you prefer medium rare?,Hay bạn thích tái vừa hơn?
+Rewards/GRILL_TITLE,Well Done,Chín kỹ
+Rewards/INCOME_MULTIPLIER_DESC,Leaves are the new gold. Welcome to late-stage of leaf capitalism!,Lá là vàng mới. Chào mừng đến giai đoạn cuối của chủ nghĩa tư bản lá!
+Rewards/INCOME_MULTIPLIER_TITLE,Leaflation,Lạm lá
+Rewards/MONEY_DESC,Not every currency grows on trees - but this one might!,Không phải đồng tiền nào cũng mọc trên cây - nhưng đồng này thì có thể!
+Rewards/MONEY_TITLE,Bourgeois,Tư sản
+Rewards/MOVE_SPEED_DESC,Walk like the wind...! or at least a fast breeze.,Bước đi như gió...! hoặc ít nhất là như một làn gió nhanh.
+Rewards/MOVE_SPEED_TITLE,Quickstep,Bước nhanh
+Rewards/SEAL_BAG_DESC,How far is too far to hit the trash bin?,Xa đến mức nào thì mới là quá xa để ném vào thùng rác?
+Rewards/SEAL_BAG_EFFECT,Bag Tying Ability,Kỹ năng buộc túi
+Rewards/SEAL_BAG_TITLE,Seal the Deal,Chốt đơn
+Rewards/SECRET_ROOM_DESC,Something’s been happening here…,Có chuyện gì đó đang xảy ra ở đây…
+Rewards/SECRET_ROOM_TITLE,Behind the Vent,Sau ống thông gió
+Rewards/SHED_ROOF_DESC,You may have overlooked some leaves...,Có thể bạn đã bỏ sót vài chiếc lá...
+Rewards/SHED_ROOF_TITLE,A View From Above,Góc nhìn từ trên cao
+Rewards/SHEKLEAVES,Shekleaves,Xu Lá
+Rewards/SPRINT_DESC,Run as if the world is ending!,Chạy như thể tận thế đang đến!
+Rewards/SPRINT_EFFECT,Sprint Ability,Kỹ năng chạy nước rút
+Rewards/SPRINT_TITLE,Gotta Go Fast!,Phải chạy nhanh lên!
+Rewards/UPGRADE_AMPLIFIER_DESC,All purchased upgrades give higher bonuses.,Mọi nâng cấp đã mua đều cho thưởng cao hơn.
+Rewards/UPGRADE_AMPLIFIER_EFFECT,Upgrade Strength,Sức mạnh nâng cấp
+Rewards/UPGRADE_AMPLIFIER_TITLE,Week of the Upgrades,Tuần lễ nâng cấp
+Rewards/SEAL_BAG_DESC_NEW,You can now tie full bags of leaves!,Giờ bạn có thể buộc những túi lá đã đầy!
+Rewards/GATE_TITLE,End of Sentence,Hết án
+Rewards/GATE_DESC,Open Sesame!,"Vừng ơi, mở ra!"
+Rewards/STAIRS_TITLE,Step by Step,Từng bước một
+Rewards/STAIRS_DESC,What's coming next?,Điều gì đang chờ phía trước?
+Rewards/FRESCO_TITLE,What a Masterpiece!,Kiệt tác làm sao!
+Rewards/FRESCO_DESC,"Anyway, I'm getting hungry.",Dù sao thì mình cũng đang đói rồi.
+Rewards/TERRACE_TITLE,Carefree Corner,Góc thảnh thơi
+Rewards/TERRACE_DESC,Just relax and appreciate the surroundings!,Cứ thư giãn và ngắm cảnh xung quanh!
+Rewards/LOVE_GARDEN_DESC,"Oh, this looks like a key handle!","Ồ, trông như phần cán của một chiếc chìa khóa!"
+Rewards/LEAF_GARDEN_DESC,This must be the tip of a key!,Đây hẳn là đầu của một chiếc chìa khóa!
+Rewards/ACTIVITY_TITLE,Play Time!,Giờ chơi!
+Rewards/ACTIVITY_DESC,How long can one clean up the leaves...?,Người ta có thể dọn lá được bao lâu nhỉ...?
+Rewards/MOSAIC_ASSEMBLING,Mosaic Assembling,Ghép tranh khảm
+Rewards/SORTING_PETALS,Sorting Flower Petals,Phân loại cánh hoa
+Rewards/PLAYING_MEMORY_GAME,Playing Memory,Chơi trò ghi nhớ
+Rewards/SLIDING_PUZZLE,Sliding Puzzle,Xếp hình trượt
+Rewards/SPRINT_SPEED_TITLE,Adrenaline Boost,Tăng adrenaline
+Rewards/SPRINT_SPEED_DESC,Did cleaning up just made you THAT excited?,Dọn dẹp mà cũng khiến bạn phấn khích đến thế sao?
+Rewards/CROSSBOW_SHOOTING,Crossbow Shooting,Bắn nỏ
+Rewards/THRONE_ROOM_KEY_FRAGMENT,Key Fragment,Mảnh chìa khóa
+Rewards/STATUES_TITLE,Temple Awaits You,Ngôi đền đang chờ bạn
+Rewards/STATUES_DESC,What will you pray for?,Bạn sẽ cầu nguyện điều gì?
+Rewards/TEMPLE_TITLE,The Gods Are Pleased,Các vị thần hài lòng
+Rewards/TEMPLE_DESC,Eternal luck is yours!,May mắn vĩnh cửu là của bạn!
+Rewards/GARDEN_TITLE,Another Garden Done!,Xong thêm một khu vườn!
+Rewards/GARDEN_DESC,Are you ready for more than that though?,Nhưng bạn đã sẵn sàng cho nhiều hơn thế chưa?
+Rewards/PLAYGROUND_TITLE,The Fun Is Not Over,Cuộc vui chưa dừng
+Rewards/PLAYGROUND_DESC,A bigger playground is waiting for you to play in!,Một sân chơi lớn hơn đang chờ bạn vào chơi!
+Rewards/OPEN_AIR_TITLE,Dogs Need You,Các chú chó cần bạn
+Rewards/OPEN_AIR_DESC,They also deserve a clean space!,Chúng cũng xứng đáng có một nơi sạch sẽ!
+Rewards/DOG_RUN_TITLE,Unexpected Finding,Phát hiện bất ngờ
+Rewards/DOG_RUN_DESC,Something has been hiding in these leaves...,Có thứ gì đó đang trốn trong đống lá này...
+Rewards/AMPLIFY_SUCTION_RANGE_TITLE,Featherweight,Nhẹ như lông
+Rewards/AMPLIFY_SUCTION_RANGE_DESC,Leaves become lighter than ever!,Lá trở nên nhẹ hơn bao giờ hết!
+Rewards/SUCTION_RANGE_AMPLIFIER_EFFECT,Suction Range Upgrades,Nâng cấp tầm hút
+Rewards/UPGRADE_DISCOUNT_TITLE,Bargaining Skills,Kỹ năng mặc cả
+Rewards/UPGRADE_DISCOUNT_DESC,"If you can't earn more, just spend less!",Nếu không kiếm được nhiều hơn thì cứ tiêu ít đi!
+Rewards/LANTERN_LIGHTING_TITLE,It'll be dark soon!,Trời sắp tối rồi!
+Rewards/LANTERN_LIGHTING_DESC,Unless you light up the hanging lanterns...,Trừ khi bạn thắp sáng những chiếc đèn lồng treo...
+Rewards/LANTERN_LIGHTING_EFFECT,Lighting Up Lanterns,Thắp sáng đèn lồng
+Modals/CHANGE_LANGUAGE,Changing the language will automatically apply all current settings. Continue?,Đổi ngôn ngữ sẽ tự động áp dụng tất cả cài đặt hiện tại. Tiếp tục?
+Modals/DELETE_SAVE_DESC,Are you sure you want to delete this save file?,Bạn có chắc muốn xóa tệp lưu này không?
+Modals/RESET_TO_DEFAULT_DESC,Are you sure you want to reset all settings to their default values?,Bạn có chắc muốn đặt lại mọi cài đặt về giá trị mặc định không?
+Modals/UNSAVED_CHANGES_DESC,You have unsaved changes. Do you want to save them before leaving?,Bạn có thay đổi chưa lưu. Bạn có muốn lưu trước khi rời đi không?
+Modals/UNSAVED_GAME_DESC,All unsaved progress will be lost. Exit without saving?,Mọi tiến trình chưa lưu sẽ bị mất. Thoát mà không lưu?
+Modals/RESTART_GAME_DESC,Are you sure you want to restart your game? All current progress will be lost.,Bạn có chắc muốn chơi lại từ đầu không? Mọi tiến trình hiện tại sẽ bị mất.
+Objectives/ACQUIRE_ABILITIES,"Acquire bag tying, sprint and crouch abilities","Có được kỹ năng buộc túi, chạy nước rút và ngồi xổm"
+Objectives/BUY_ALL_UPGRADES,Buy all upgrades,Mua tất cả nâng cấp
+Objectives/CLEAN_UP_ALL_LEAVES,Clean up all leaves,Dọn sạch mọi chiếc lá
+Objectives/COLLECT_POLAROIDS,Collect mysterious photos,Thu thập những bức ảnh bí ẩn
+Objectives/JUMP_INTO_LEAF_PILE,Jump into a big leaf pile,Nhảy vào một đống lá lớn
+Objectives/LEAVES,leaves,lá
+Objectives/OBTAIN_ANY_ITEM,Go shed-shopping,Đi mua sắm ở nhà kho
+Objectives/SCORE_BASKETBALL,Hit the basket with everything you can,Ném trúng rổ bằng mọi thứ có thể
+Objectives/SEAL_BAGS,Tie bags full of leaves,Buộc những túi đầy lá
+Objectives/THROW_LEAF_BAG,Dump a leaf bag from an impressive distance,Đổ một túi lá từ khoảng cách ấn tượng
+Objectives/UNLOCK_GARAGE,Find a way into the garage,Tìm cách vào nhà xe
+Objectives/UNLOCK_GARAGE_HINT,"don't hurry, unless you can","đừng vội, trừ khi bạn có thể"
+Objectives/UNLOCK_GREENHOUSE,Enter the jungle,Bước vào khu rừng nhiệt đới
+Objectives/UNLOCK_GRILL,Unlock the leisure area,Mở khóa khu thư giãn
+Objectives/UNLOCK_SECRET_ROOM,Infiltrate the secret room,Đột nhập phòng bí mật
+Objectives/UNLOCK_SHED_ROOF,Get onto the shed,Leo lên nhà kho
+Objectives/UNLOCK_COURTYARD,Find a way out,Tìm đường ra ngoài
+Objectives/UNLOCK_HALLWAY,Enter the hallway,Vào hành lang
+Objectives/UNLOCK_DINETTE,Visit the dinette,Ghé thăm phòng ăn nhỏ
+Objectives/UNLOCK_LOVE_GARDEN,Open the Love Garden door,Mở cửa Vườn tình yêu
+Objectives/UNLOCK_THRONE_ROOM,Get into the throne room,Vào phòng ngai vàng
+Objectives/PASS_ARCHERY_TEST,Pass a crossbow test,Vượt qua bài kiểm tra bắn nỏ
+Objectives/SELL_WORTHY_BAG,Sell a really worthy leaf bag,Bán một túi lá thật giá trị
+Objectives/COLLECT_CARDS,Complete the royal deck,Hoàn thành bộ bài hoàng gia
+Objectives/SORT_PETALS,Sort flower petals,Phân loại cánh hoa
+Objectives/ASSEMBLE_MOSAICS,Assemble mosaics,Ghép các bức tranh khảm
+Objectives/COMPLETE_MEMORY_GAME,Complete a memory game,Hoàn thành trò ghi nhớ
+Objectives/SOLVE_SLIDING_PUZZLE,Solve a sliding puzzle,Giải một câu đố xếp hình trượt
+Objectives/PUT_BOOKS_ON_BOOKSHELF,Put books on a bookshelf,Xếp sách lên giá
+Objectives/UNLOCK_TEMPLE,Get to the temple,Đến ngôi đền
+Objectives/UNLOCK_SHRINES,See the shrines,Ngắm các đền thờ
+Objectives/UNLOCK_LANTERNS,Walk by the lanterns,Dạo qua những chiếc đèn lồng
+Objectives/UNLOCK_PARK,Go out to the park,Ra công viên
+Objectives/UNLOCK_DOG_RUN,Enter the dog run,Vào khu chó chạy
+Objectives/UNLOCK_TREE,Pay a visit to the ancient tree,Ghé thăm cây cổ thụ
+Objectives/SUCK_UP_LEAVES,Suck up leaves with a leaf blower,Hút lá bằng máy thổi lá
+Objectives/BUY_TRACTOR,Buy a mini tractor,Mua một máy kéo mini
+Objectives/FULLY_UPGRADE_TRACTOR,Fully upgrade the mini tractor,Nâng cấp tối đa máy kéo mini
+Objectives/ACCUMULATE_MONEY,Earn big money at once,Kiếm một khoản lớn cùng lúc
+Objectives/SPIN_ALL_PINWHEELS,Make all pinwheels spin,Làm tất cả chong chóng quay
+Objectives/COLLECT_LEAVES_AT_DRIVING_SPEED,Collect leaves when driving very fast,Thu lá khi lái rất nhanh
+Objectives/DUMP_PRESET_LEAF_BAGS,Dispose of leaf bags spread across the park,Xử lý các túi lá rải khắp công viên
+Objectives/LIGHT_UP_LANTERNS,Light up the hanging lanterns,Thắp sáng những chiếc đèn lồng treo
+Controls/ALTERNATIVE,Second Interaction,Tương tác phụ
+Controls/BACKWARD,Backward,Lùi
+Controls/BACK_SPRINT,Back/<br>Sprint,Quay lại/<br>Chạy nhanh
+Controls/CROUCH,Crouch,Ngồi xổm
+Controls/FORWARD,Forward,Tiến
+Controls/GRAB,Grab,Nắm
+Controls/INTERACT,Interact,Tương tác
+Controls/TOGGLE_JOURNAL,Journal,Nhật ký
+Controls/JUMP,Jump,Nhảy
+Controls/SWITCH_LEAVES_VISIBILITY,Leaves Visibility,Hiển thị lá
+Controls/LEFT,Left,Trái
+Controls/LOOK_AROUND,Look Around,Nhìn xung quanh
+Controls/MOVE,Move,Di chuyển
+Controls/PAUSE,Pause,Tạm dừng
+Controls/RIGHT,Right,Phải
+Controls/SPRINT,Sprint,Chạy nhanh
+Controls/SWAP_TOOL,Swap Tool,Đổi dụng cụ
+Controls/DELETE,Delete,Xóa
+Controls/LOAD,Load,Tải
+Controls/EXIT,Exit,Thoát
+Controls/CONTINUE,Continue,Tiếp tục
+Controls/TOGGLE_VEHICLE_MODE,Tractor Mode,Chế độ máy kéo
+Prompts/CHANGE_CATEGORY,Change Category,Đổi hạng mục
+Prompts/CHANGE_MAP,Change Map,Đổi bản đồ
+Prompts/SELECT_MAP,Select Map,Chọn bản đồ
+Prompts/NAVIGATE_CATEGORIES,Navigate Categories,Duyệt hạng mục
+Prompts/TOGGLE_MODE,Toggle Mode,Bật/tắt chế độ
+Prompts/DELETE,Delete,Xóa
+Prompts/CHANGE_GAME_MODE,Change Game Mode,Đổi chế độ chơi
+Prompts/CHANGE_SELECTION,Change Selection,Đổi lựa chọn
+Achievements/ACH_ACQUIRE_ABILITIES_DESC,"Acquire bag tying, sprint and crouch ability","Có được kỹ năng buộc túi, chạy nước rút và ngồi xổm"
+Achievements/ACH_ACQUIRE_ABILITIES_NAME,Almighty,Toàn năng
+Achievements/ACH_BUY_ALL_UPGRADES_DESC,Buy all tool upgrades,Mua tất cả nâng cấp dụng cụ
+Achievements/ACH_BUY_ALL_UPGRADES_NAME,Senior Investor,Nhà đầu tư kỳ cựu
+Achievements/ACH_CLEAN_UP_ALL_LEAVES_DESC,Clean up all leaves,Dọn sạch mọi chiếc lá
+Achievements/ACH_CLEAN_UP_ALL_LEAVES_NAME,Leaf No Leaf Behind,Không bỏ sót chiếc lá nào
+Achievements/ACH_COMPLETE_ALL_OBJECTIVES_DESC,Complete all objectives in the game,Hoàn thành mọi nhiệm vụ trong game
+Achievements/ACH_COMPLETE_ALL_OBJECTIVES_NAME,Perfectionist,Người cầu toàn
+Achievements/ACH_EARN_BIG_MONEY_DESC,Earn an immense number of shekleaves ($700),Kiếm được số lượng Xu Lá khổng lồ ($700)
+Achievements/ACH_EARN_BIG_MONEY_NAME,"Work smart, not hard","Làm thông minh, đừng làm vất vả"
+Achievements/ACH_FIND_ALL_COLLECTABLES_DESC,Collect all mysterious photos,Thu thập tất cả những bức ảnh bí ẩn
+Achievements/ACH_FIND_ALL_COLLECTABLES_NAME,Say Leaf!,"Nói ""Lá"" nào!"
+Achievements/ACH_INLETLESS_RUN_DESC,Complete the game without repairing any leaf inlets,Hoàn thành game mà không sửa bất kỳ cửa hút lá nào
+Achievements/ACH_INLETLESS_RUN_NAME,Craftsman,Thợ thủ công
+Achievements/ACH_JUMP_INTO_LEAF_PILE_DESC,Jump into a pile of 1000 leaves,Nhảy vào một đống 1000 chiếc lá
+Achievements/ACH_JUMP_INTO_LEAF_PILE_NAME,Leaf of Faith,Cú nhảy niềm tin
+Achievements/ACH_OBTAIN_ANY_ITEM_DESC,Buy any item,Mua một món đồ bất kỳ
+Achievements/ACH_OBTAIN_ANY_ITEM_NAME,Novice Investor,Nhà đầu tư tập sự
+Achievements/ACH_SCORE_BASKETBALL_DESC,"Hit the basket with a basketball, a beach ball and a leaf bag","Ném trúng rổ bằng bóng rổ, bóng bãi biển và túi lá"
+Achievements/ACH_SCORE_BASKETBALL_NAME,Dunk like you're drunk,Úp rổ như người say
+Achievements/ACH_SEAL_BAGS_DESC,Get 5000 leaves into tied bags,Cho 5000 chiếc lá vào các túi đã buộc
+Achievements/ACH_SEAL_BAGS_NAME,Seal the Deal,Chốt đơn
+Achievements/ACH_SPEEDRUN_DESC,Complete the game in under 40 minutes,Hoàn thành game trong chưa đến 40 phút
+Achievements/ACH_SPEEDRUN_NAME,Need for Sweep,Khát khao quét lá
+Achievements/ACH_THROW_LEAF_BAG_DESC,Dump a leaf bag while being at least 15 meters away from the trash bin,Đổ một túi lá khi đứng cách thùng rác ít nhất 15 mét
+Achievements/ACH_THROW_LEAF_BAG_NAME,Trashketball,Bóng rổ rác
+Achievements/ACH_UNLOCK_GARAGE_DESC,Unlock the garage area,Mở khóa khu nhà xe
+Achievements/ACH_UNLOCK_GARAGE_NAME,I am speed,Tôi là tốc độ
+Achievements/ACH_UNLOCK_GREENHOUSE_DESC,Unlock the greenhouse area,Mở khóa khu nhà kính
+Achievements/ACH_UNLOCK_GREENHOUSE_NAME,King of the Jungle,Chúa tể rừng xanh
+Achievements/ACH_UNLOCK_GRILL_DESC,Unlock the grill area,Mở khóa khu nướng
+Achievements/ACH_UNLOCK_GRILL_NAME,Vacationist,Người đi nghỉ mát
+Achievements/ACH_UNLOCK_SECRET_ROOM_DESC,Unlock the secret room,Mở khóa phòng bí mật
+Achievements/ACH_UNLOCK_SECRET_ROOM_NAME,Infiltrator,Kẻ đột nhập
+Achievements/ACH_UNLOCK_SHED_DESC,Unlock the shed area,Mở khóa khu nhà kho
+Achievements/ACH_UNLOCK_SHED_NAME,Shed Happens,Chuyện nhà kho
+Achievements/ACH_COMPLETE_ALL_OBJECTIVES_CASTLE_NAME,Castle Conquered,Chinh phục lâu đài
+Achievements/ACH_COMPLETE_ALL_OBJECTIVES_CASTLE_DESC,Complete all objectives in castle,Hoàn thành mọi nhiệm vụ ở lâu đài
+Achievements/ACH_CLEAN_UP_ALL_LEAVES_CASTLE_NAME,Here we go again...,Lại nữa rồi...
+Achievements/ACH_CLEAN_UP_ALL_LEAVES_CASTLE_DESC,Clean up all leaves in castle,Dọn sạch mọi chiếc lá ở lâu đài
+Achievements/ACH_RING_BELL_NAME,Ring My Bell,Rung chuông cho tôi
+Achievements/ACH_RING_BELL_DESC,Hit a bell with a leaf bag,Ném trúng chuông bằng một túi lá
+Achievements/ACH_SIXTY_SEVEN_NAME,The 67 Club,Câu lạc bộ 67
+Achievements/ACH_SIXTY_SEVEN_DESC,Score exactly 67 points at the shooting range,Đạt đúng 67 điểm ở trường bắn
+Achievements/ACH_ASSEMBLE_ALL_MOSAICS_NAME,Piece by piece,Từng mảnh một
+Achievements/ACH_ASSEMBLE_ALL_MOSAICS_DESC,Assemble all mosaics,Ghép tất cả tranh khảm
+Achievements/ACH_ASSEMBLE_BROKEN_MOSAIC_NAME,Sisyphus,Sisyphus
+Achievements/ACH_ASSEMBLE_BROKEN_MOSAIC_DESC,Destroy a mosaic and then assemble it again,Phá một bức tranh khảm rồi ghép lại nó
+Achievements/ACH_COMPLETE_MEMORY_ACTIVITY_NAME,No Peeking!,Không được nhìn lén!
+Achievements/ACH_COMPLETE_MEMORY_ACTIVITY_DESC,Complete a memory game,Hoàn thành trò ghi nhớ
+Achievements/ACH_COMPLETE_CROSSBOW_ACTIVITY_NAME,Bullseye,Trúng hồng tâm
+Achievements/ACH_COMPLETE_CROSSBOW_ACTIVITY_DESC,Pass the crossbow test,Vượt qua bài kiểm tra bắn nỏ
+Achievements/ACH_COMPLETE_SLIDING_PUZZLE_ACTIVITY_NAME,A Little to the Right,Sang phải một chút
+Achievements/ACH_COMPLETE_SLIDING_PUZZLE_ACTIVITY_DESC,Solve a sliding puzzle,Giải một câu đố xếp hình trượt
+Achievements/ACH_COMPLETE_PETAL_SORT_ACTIVITY_NAME,Know your place,Biết vị trí của mình
+Achievements/ACH_COMPLETE_PETAL_SORT_ACTIVITY_DESC,Sort flower petals,Phân loại cánh hoa
+Achievements/ACH_UNLOCK_COURTYARD_NAME,Parole,Tạm tha
+Achievements/ACH_UNLOCK_COURTYARD_DESC,Unlock the courtyard area,Mở khóa khu sân trong
+Achievements/ACH_UNLOCK_DINETTE_NAME,Bon Appétit!,Ngon miệng nhé!
+Achievements/ACH_UNLOCK_DINETTE_DESC,Unlock the dinette area,Mở khóa khu phòng ăn nhỏ
+Achievements/ACH_UNLOCK_HALLWAY_NAME,Castle or Museum?,Lâu đài hay bảo tàng?
+Achievements/ACH_UNLOCK_HALLWAY_DESC,Unlock the hallway area,Mở khóa khu hành lang
+Achievements/ACH_UNLOCK_LOVE_GARDEN_NAME,Carefree Corner,Góc thảnh thơi
+Achievements/ACH_UNLOCK_LOVE_GARDEN_DESC,Unlock Love Garden area,Mở khóa khu Vườn tình yêu
+Achievements/ACH_UNLOCK_THRONE_ROOM_NAME,Your Excellency!,Thưa Ngài!
+Achievements/ACH_UNLOCK_THRONE_ROOM_DESC,Unlock the throne room area,Mở khóa khu phòng ngai vàng
+Achievements/ACH_SELL_WORTHY_LEAF_BAG_NAME,Trade Master,Bậc thầy buôn bán
+Achievements/ACH_SELL_WORTHY_LEAF_BAG_DESC,Sell a leaf bag for $10,Bán một túi lá với giá $10
+Achievements/ACH_FIND_ALL_COLLECTABLES_CASTLE_NAME,Poker Hand,Bộ bài poker
+Achievements/ACH_FIND_ALL_COLLECTABLES_CASTLE_DESC,Collect all playing cards,Thu thập tất cả lá bài
+Achievements/ACH_PUT_BOOKS_ON_BOOKSHELF_NAME,Librarian,Thủ thư
+Achievements/ACH_PUT_BOOKS_ON_BOOKSHELF_DESC,Put all books on the bookshelf,Xếp tất cả sách lên giá
+Achievements/ACH_COMPLETE_ALL_OBJECTIVES_SAKURA_NAME,Like a Monk,Như một nhà sư
+Achievements/ACH_COMPLETE_ALL_OBJECTIVES_SAKURA_DESC,Complete all objectives in Sakura,Hoàn thành mọi nhiệm vụ ở Sakura
+Achievements/ACH_CLEAN_UP_ALL_LEAVES_SAKURA_NAME,Reaching Zen,Đạt tới Thiền
+Achievements/ACH_CLEAN_UP_ALL_LEAVES_SAKURA_DESC,Clean up all leaves in Sakura,Dọn sạch mọi chiếc lá ở Sakura
+Achievements/ACH_ACCUMULATE_MONEY_NAME,Big Fish,Cá lớn
+Achievements/ACH_ACCUMULATE_MONEY_DESC,Earn $250 in one go,Kiếm $250 trong một lần
+Achievements/ACH_BUY_TRACTOR_NAME,They see me rollin',Họ thấy tôi lăn bánh
+Achievements/ACH_BUY_TRACTOR_DESC,Buy a mini tractor,Mua một máy kéo mini
+Achievements/ACH_COLLECT_LEAVES_AT_DRIVING_SPEED_NAME,Drive-by cleaning,Dọn lá khi chạy ngang
+Achievements/ACH_COLLECT_LEAVES_AT_DRIVING_SPEED_DESC,Collect leaves when driving at no less than 6 m/s,Thu lá khi lái với tốc độ không dưới 6 m/s
+Achievements/ACH_DUMP_PRESET_LEAF_BAGS_NAME,Bag to Basics,Quay về với túi
+Achievements/ACH_DUMP_PRESET_LEAF_BAGS_DESC,Dispose of leaf bags spread across the park,Xử lý các túi lá rải khắp công viên
+Achievements/ACH_FIND_ALL_COLLECTABLES_SAKURA_NAME,Gotta Find 'em All,Phải tìm hết bọn chúng!
+Achievements/ACH_FIND_ALL_COLLECTABLES_SAKURA_DESC,Collect all battle cards,Thu thập tất cả thẻ bài chiến đấu
+Achievements/ACH_FULLY_UPGRADE_TRACTOR_NAME,Pimp My Tractor,Độ máy kéo
+Achievements/ACH_FULLY_UPGRADE_TRACTOR_DESC,Fully upgrade the mini tractor,Nâng cấp tối đa máy kéo mini
+Achievements/ACH_LIGHT_UP_LANTERNS_NAME,Bright Idea,Ý tưởng sáng suốt
+Achievements/ACH_LIGHT_UP_LANTERNS_DESC,Light up all of the hanging lanterns,Thắp sáng tất cả những chiếc đèn lồng treo
+Achievements/ACH_SPIN_ALL_PINWHEELS_NAME,Spin Me Round,Quay tôi đi nào
+Achievements/ACH_SPIN_ALL_PINWHEELS_DESC,Make all pinwheels spin at once,Làm tất cả chong chóng quay cùng lúc
+Achievements/ACH_SUCK_UP_LEAVES_NAME,Herbivore,Loài ăn cỏ
+Achievements/ACH_SUCK_UP_LEAVES_DESC,"Suck up 10,000 leaves with a leaf blower",Hút 10.000 chiếc lá bằng máy thổi lá
+Achievements/ACH_UNLOCK_TEMPLE_NAME,Indiana Brooms,Indiana Chổi
+Achievements/ACH_UNLOCK_TEMPLE_DESC,Unlock the temple area,Mở khóa khu ngôi đền
+Achievements/ACH_UNLOCK_SHRINES_NAME,Your time to shrine,Tới lúc tỏa sáng
+Achievements/ACH_UNLOCK_SHRINES_DESC,Unlock the shrines area,Mở khóa khu đền thờ
+Achievements/ACH_UNLOCK_LANTERNS_NAME,Lightkeeper,Người giữ đèn
+Achievements/ACH_UNLOCK_LANTERNS_DESC,Unlock the lanterns area,Mở khóa khu đèn lồng
+Achievements/ACH_UNLOCK_PARK_NAME,Touch the Grass,Chạm vào cỏ
+Achievements/ACH_UNLOCK_PARK_DESC,Unlock the park area,Mở khóa khu công viên
+Achievements/ACH_UNLOCK_DOG_RUN_NAME,Pawsome!,Gâu tuyệt vời!
+Achievements/ACH_UNLOCK_DOG_RUN_DESC,Unlock the dog run area,Mở khóa khu chó chạy
+Achievements/ACH_UNLOCK_ANCIENT_TREE_NAME,Ancient Acorn,Quả sồi cổ đại
+Achievements/ACH_UNLOCK_ANCIENT_TREE_DESC,Unlock the ancient tree area,Mở khóa khu cây cổ thụ
+Achievements/ACH_COMPLETE_STORY_MODE_NAME,500k leaves later...,500 nghìn chiếc lá sau...
+Achievements/ACH_COMPLETE_STORY_MODE_DESC,Complete the story mode,Hoàn thành chế độ cốt truyện
+Steam/PAGE_FOOTER,Every leaf you move brings the place closer to order. See what you will uncover...,Mỗi chiếc lá bạn dời đi đều đưa nơi này đến gần hơn với sự ngăn nắp. Hãy xem bạn sẽ khám phá ra điều gì...
+Steam/PAGE_LONG_DESCRIPTION_INTRO,"Leaves have been piling up for too long, and they aren’t going anywhere on their own. Time to roll up your sleeves and get back to work.","Lá đã chất đống quá lâu, và chúng sẽ không tự biến mất. Đã đến lúc xắn tay áo lên và quay lại làm việc."
+Steam/PAGE_SECTION_OBJECTIVES_BODY,"Keep track of the progress in your journal, complete objectives, and unlock achievements along the way! Show your friends how it's done, thanks to the in-game leaderboards.","Theo dõi tiến độ trong nhật ký, hoàn thành nhiệm vụ và mở khóa thành tựu trên đường đi! Cho bạn bè thấy bạn giỏi thế nào nhờ bảng xếp hạng trong game."
+Steam/PAGE_SECTION_OBJECTIVES_TITLE,Objectives,Nhiệm vụ
+Steam/PAGE_SECTION_RELAX_AND_CLEAN_BODY,"The plot changes slowly at first, but once you start upgrading your tools, the process becomes quick - and the yard begins to feel alive again.","Lúc đầu mảnh đất thay đổi rất chậm, nhưng khi bạn bắt đầu nâng cấp dụng cụ, công việc trở nên nhanh chóng - và khu sân vườn bắt đầu có sức sống trở lại."
+Steam/PAGE_SECTION_RELAX_AND_CLEAN_TITLE,Relax and Clean,Thư giãn và dọn dẹp
+Steam/PAGE_SECTION_TOOLS_BODY,"You don't need much. A rake, a leaf blower, or sometimes even a mighty hand might become handy.","Bạn không cần nhiều thứ. Một cái cào, một máy thổi lá, hoặc đôi khi một bàn tay mạnh mẽ cũng có thể trở nên hữu ích."
+Steam/PAGE_SECTION_TOOLS_TITLE,Tools,Dụng cụ
+Steam/PAGE_SHORT_DESCRIPTION,"Finally, it's that time of the year to clean up this leafy mess. It's been a while since the last time you've done it, so don't waste any second and derust your raking skills!","Cuối cùng cũng đến mùa dọn dẹp đống lá bừa bộn này. Đã lâu rồi bạn chưa làm việc đó, nên đừng lãng phí một giây nào và mài lại kỹ năng cào lá đã han gỉ nhé!"

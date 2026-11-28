@@ -1,0 +1,53 @@
+# Đẩy một thẻ vX.Y.Z (tools/release.ps1 làm việc này) -> GitHub build app và đăng bản phát hành.
+# App đã cài đọc bản phát hành mới nhất và tự cập nhật.
+name: Phát hành
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Phiên bản trong app phải trùng với thẻ
+        run: |
+          $v = (Get-Content app/VERSION -Raw).Trim()
+          if ("v$v" -ne $env:GITHUB_REF_NAME) { throw "app/VERSION là $v nhưng thẻ là $env:GITHUB_REF_NAME" }
+          "VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Cài thư viện
+        run: python -m pip install -r requirements.txt
+
+      - name: Kiểm thử
+        run: python -m unittest discover -s tests
+
+      - name: Build và đóng gói
+        run: python tools/build_app.py --repo $env:GITHUB_REPOSITORY --package
+
+      - name: Bản vừa build tự kiểm tra
+        run: |
+          $p = Start-Process dist/VietHoaGame/VietHoaGame.exe -ArgumentList "--selftest", "selftest.json" -PassThru -Wait
+          Get-Content selftest.json
+          if ($p.ExitCode -ne 0) { throw "Tự kiểm tra thất bại" }
+
+      - name: Đăng bản phát hành
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME "dist/VietHoaGame-$env:VERSION.zip" "dist/VietHoaGame-$env:VERSION.zip.sha256" --title "VietHoaGame $env:VERSION" --generate-notes --verify-tag

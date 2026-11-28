@@ -1,0 +1,23 @@
+{
+  "id": "grounded",
+  "name": "Grounded",
+  "plugin": "grounded",
+  "steam_appid": "962130",
+  "install_dir": "Grounded",
+  "exe": "Grounded.exe",
+  "process_exe": "Maine-Win64-Shipping.exe",
+  "translation": "strings_vi.csv",
+  "accent": "#7BC043",
+  "summary": "Sinh tồn trong sân sau của Obsidian: bạn bị thu nhỏ bằng côn trùng (bản PC Steam, UE 4.27).",
+  "how_to": [
+    "Thoát game rồi bấm “Cài Việt hóa”.",
+    "Trong game, để ngôn ngữ là English (US): toàn bộ chữ và thoại sẽ hiện tiếng Việt."
+  ],
+  "notes": [
+    "Dịch toàn bộ ~13.700 chuỗi (menu, nhiệm vụ, vật phẩm, thoại, nhật ký, thành tựu) và thêm chữ có dấu vào font của game.",
+    "Tên riêng và thuật ngữ đặc trưng (SCA.B, BURG.L, O.R.C., Ominent…) được giữ nguyên; tên côn trùng và vật phẩm được Việt hóa.",
+    "Chỉ thêm tệp mới vào thư mục Paks (AAA_VietHoaGame_P và AAA_VietHoaGameFont_P); không sửa tệp gốc, file lưu, tiến trình hay lối chơi.",
+    "Gỡ Việt hóa là game trở lại như trước khi cài.",
+    "Chuỗi nào chưa có bản dịch sẽ hiện tiếng Anh. Nếu Steam cập nhật hoặc xác minh tệp game, hãy bấm cài lại."
+  ]
+}

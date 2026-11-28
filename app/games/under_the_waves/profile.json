@@ -1,0 +1,23 @@
+{
+  "id": "under_the_waves",
+  "name": "Under The Waves",
+  "plugin": "under_the_waves",
+  "steam_appid": "1975440",
+  "install_dir": "Under The Waves",
+  "exe": "UnderTheWaves.exe",
+  "process_exe": "UnderTheWaves-Win64-Shipping.exe",
+  "translation": "strings_vi.csv",
+  "accent": "#1FA7C9",
+  "summary": "Phiêu lưu dưới đáy biển của Parallel Studio: thợ lặn Stan làm việc một mình giữa đại dương (bản PC Steam, UE 4.27).",
+  "how_to": [
+    "Thoát game rồi bấm “Cài Việt hóa”.",
+    "Trong game, để ngôn ngữ chữ và phụ đề là English: menu, nhiệm vụ và phụ đề sẽ hiện tiếng Việt."
+  ],
+  "notes": [
+    "Dịch toàn bộ menu, nhiệm vụ, vật phẩm, nhật ký, thành tựu và phụ đề; giọng nói giữ nguyên tiếng Anh.",
+    "Tên riêng và địa danh được giữ nguyên. Vài câu hát và câu thơ Stan ngân nga giữ nguyên tiếng Anh.",
+    "Chỉ thêm một tệp AAA_VietHoaGame_P.pak vào thư mục Paks; không sửa tệp gốc, file lưu, tiến trình hay lối chơi.",
+    "Gỡ Việt hóa là game trở lại như trước khi cài.",
+    "Nếu Steam cập nhật hoặc xác minh tệp game, hãy bấm cài lại."
+  ]
+}

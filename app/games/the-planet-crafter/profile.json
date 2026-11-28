@@ -1,0 +1,22 @@
+{
+  "id": "the-planet-crafter",
+  "name": "The Planet Crafter",
+  "plugin": "planet_crafter",
+  "steam_appid": "1284190",
+  "install_dir": "The Planet Crafter",
+  "exe": "Planet Crafter.exe",
+  "translation": "strings_vi.csv",
+  "accent": "#E8793A",
+  "summary": "Sinh tồn và cải tạo hành tinh hoang vắng của Miju Games (bản PC Steam, Unity).",
+  "how_to": [
+    "Thoát game rồi bấm “Cài Việt hóa”.",
+    "Mở game, vào Tùy chọn → Ngôn ngữ và chọn “Tiếng Việt”: toàn bộ chữ trong game sẽ hiện tiếng Việt."
+  ],
+  "notes": [
+    "Dịch toàn bộ ~2.070 dòng chữ (menu, vật phẩm, mô tả, tin nhắn, nhật ký, kết thúc) của game gốc và các DLC (Humble, Selenea, Aqualis, Toxicity, Skeo…).",
+    "Game không có sẵn tiếng Việt nên bản dịch dùng vị trí ngôn ngữ Ý (Italian) trong danh sách và đổi nhãn thành “Tiếng Việt”; các ngôn ngữ khác giữ nguyên. Font Roboto của game đã có đủ chữ có dấu.",
+    "Chỉ thay chữ; không đụng tới file lưu game, tiến trình hay lối chơi.",
+    "Cài đặt chỉ nối thêm dữ liệu vào cuối tệp resources.assets và có nhật ký để gỡ về đúng bản gốc.",
+    "Nếu Steam cập nhật hoặc xác minh tệp game, hãy bấm cài lại."
+  ]
+}

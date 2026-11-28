@@ -1,0 +1,9 @@
+.venv/
+dist/
+work/
+__pycache__/
+*.pyc
+.vscode/
+.impeccable/
+.claude/
+*.lnk
