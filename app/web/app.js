@@ -177,7 +177,9 @@ function renderOverview() {
   if (s.state === 'foreign') alerts.push(['bad', 'Tệp game đang chứa chỉnh sửa lạ và không có bản sao lưu hợp lệ. Hãy dùng “Xác minh tính toàn vẹn tệp” của nền tảng game rồi quay lại.']);
   if (s.state === 'running') alerts.push(['', 'Game đang chạy. Hãy thoát game trước khi cài hoặc gỡ Việt hóa.']);
   if (s.note) alerts.push(['', s.note + ' Hãy bấm cài lại.']);
-  $('#alerts').innerHTML = alerts.map(a => `<div class="alert ${a[0]}" role="alert">${ic('alert')}<span>${esc(a[1])}</span></div>`).join('');
+  if (s.warn) alerts.push(['bad', s.warn, s.warn_action]);
+  $('#alerts').innerHTML = alerts.map(a => `<div class="alert ${a[0]}" role="alert">${ic('alert')}<span>${esc(a[1])}</span>${a[2] ?
+    `<button type="button" class="btn alert-btn" data-act="page" data-what="${esc(a[2].what)}">${esc(a[2].label)}</button>` : ''}</div>`).join('');
 
   // Only touch the DOM when the content really changes: re-creating the spinner restarts its CSS animation (looks jerky)
   const taskKey = t && t.state === 'running' ? `${t.kind}:${t.game}` : '';
@@ -209,6 +211,7 @@ function renderOverview() {
   $('#groups').innerHTML = '';
 
   // Instructions sit right under the folder card, as numbered steps
+  $('#stepsList').closest('.steps').hidden = !(g.how_to || []).length;       // a game may have no steps
   $('#stepsList').innerHTML = (g.how_to || []).map((x, i) =>
     `<li><span class="step-n" aria-hidden="true">${i + 1}</span><span>${esc(x)}</span></li>`).join('');
   $('#manage').innerHTML = g.builtin ? '' : '<button type="button" class="link" data-act="delete">Xóa khỏi danh sách</button>';
@@ -350,6 +353,7 @@ document.addEventListener('click', async e => {
     case 'library': return showLibrary();
     case 'install': return runTask('install');
     case 'restore': return runTask('restore');
+    case 'page': try { await api(`/games/${g.id}/open`, { method: 'POST', body: { what: b.dataset.what } }); } catch (x) { toast(x.message, true); } return;
     case 'folder': try { await api(`/games/${g.id}/open`, { method: 'POST', body: { what: 'folder' } }); } catch (x) { toast(x.message, true); } return;
     case 'dir': {
       try {

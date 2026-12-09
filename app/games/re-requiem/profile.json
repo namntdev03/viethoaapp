@@ -1,0 +1,21 @@
+{
+  "id": "re_requiem",
+  "name": "Resident Evil Requiem",
+  "plugin": "re_requiem",
+  "steam_appid": "3764200",
+  "install_dir": "RESIDENT EVIL requiem BIOHAZARD requiem",
+  "exe": "re9.exe",
+  "process_exe": "re9.exe",
+  "game_build": "23634047",
+  "translation": "strings_vi.csv",
+  "accent": "#B3202A",
+  "summary": "Kinh dị sinh tồn của Capcom: chuyên viên phân tích FBI Grace Ashcroft và Leon S. Kennedy quay lại Raccoon City (bản PC Steam, RE Engine).",
+  "notes": [
+    "Dịch toàn bộ ~6.400 câu: menu, hướng dẫn, vật phẩm, tài liệu, phụ đề và chú thích âm thanh; giọng nói giữ nguyên tiếng Anh. Trong game để ngôn ngữ chữ là English.",
+    "Tên riêng và tên tổ chức (The Connections, ARK, Elpis, BSAA…) giữ nguyên; lời bài hát cuối game và danh sách người làm game giữ nguyên tiếng Anh.",
+    "Game cần REFramework để hiện tiếng Việt. Nếu máy chưa có, bấm cài Việt hóa sẽ mở trang tải chính thức: tải RE9.zip, giải nén rồi chép dinput8.dll vào cạnh re9.exe, không cần cài lại Việt hóa.",
+    "Việt hóa chỉ thêm tệp VietHoaGame.pak vào thư mục pak_mods; không sửa tệp gốc, file lưu, tiến trình hay lối chơi.",
+    "App bật tùy chọn “Remember Menu State” của REFramework với menu đóng, để menu không tự hiện mỗi lần mở game (bấm Insert để mở lại). Gỡ Việt hóa sẽ trả lại như cũ.",
+    "Bản Việt hóa làm cho bản game Steam 23634047. Nếu game cập nhật, app sẽ báo; khi đó có thể có chữ chưa dịch."
+  ]
+}

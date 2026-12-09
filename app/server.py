@@ -259,6 +259,8 @@ class Api:
                 os.startfile(d)
             elif what == "translation":
                 os.startfile(registry.translation_path(p))
+            elif what in getattr(pl, "pages", {}):     # a fixed page the game's plugin names, never one sent in
+                os.startfile(pl.pages[what])
             else:
                 raise PatchError("Không mở được.")
             return {"ok": True}

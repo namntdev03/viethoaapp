@@ -205,6 +205,8 @@ html.shell .app { height: calc(100vh - var(--tb)); }
 .card { background: linear-gradient(180deg, color-mix(in srgb, var(--card) 100%, #fff 2%), var(--card)); border: 1px solid var(--border); border-radius: var(--r); padding: 22px 24px; box-shadow: 0 14px 34px rgba(0, 0, 0, .22); }
 .alert { display: flex; gap: 10px; padding: 13px 16px; border-radius: 12px; background: var(--warn-bg); color: var(--warn); font-size: 13.5px; }
 .alert.bad { background: var(--danger-bg); color: var(--danger); }
+.alert > span { flex: 1; }
+.alert-btn { flex: none; align-self: center; padding: 7px 12px; font-size: 13px; }
 .task { display: flex; gap: 14px; align-items: center; padding: 14px 16px; background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; }
 .task-step { font-size: 13px; }
 .task-step:empty { display: none; }
