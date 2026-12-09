@@ -1,9 +1,9 @@
 """Resident Evil Requiem (PC / Steam 3764200, RE Engine): Vietnamese text.
 
-The game checks its own archives and refuses changed ones, so the translation only shows through REFramework, which
-the player downloads and installs themselves: the app never downloads or installs it, it only opens REFramework's
-official download page in the browser (when the translation is installed without it, or from the warning's button).
-REFramework loads every archive in <game>/pak_mods; the app adds one there:
+The game checks its own archives and refuses changed ones, so the translation only shows through REFramework
+(praydog, MIT licence), which loads every archive in <game>/pak_mods. The game's data package carries the official
+REFramework dinput8.dll (data/reframework); when the game folder has none, the app asks the player first and copies
+it next to re9.exe only if they agree. The app adds one archive:
 
 * VietHoaGame.pak - the English text slot replaced with Vietnamese, and the game's Latin fonts with the Vietnamese
                     letters added
@@ -12,7 +12,8 @@ No game file is changed. REFramework opens its own menu every time the game star
 option is on; the app turns that option on with the menu closed (Insert still opens it) and puts the old values
 back when the translation is removed, unless the player changed them since.
 
-Restoring deletes the archive (and pak_mods if the app created it and it is empty).
+Restoring deletes the archive (and pak_mods if the app created it and it is empty), and dinput8.dll if the app put
+it there and it has not been replaced since. Files REFramework writes itself (its logs, the reframework folder) stay.
 """
 import json
 import os
@@ -28,11 +29,7 @@ LOADER = "dinput8.dll"                                   # REFramework
 CONFIG = "re2_fw_config.txt"                             # REFramework's settings (it keeps this name in every game)
 MENU = {"REFrameworkConfig_RememberMenuState": "true", "REFrameworkConfig_MenuOpen": "false"}
 RECORD = os.path.join(paths.STATE_ROOT, "re_requiem.json")
-LOADER_PAGE = "https://github.com/praydog/REFramework-nightly/releases/latest"   # official builds, RE9.zip
-
-
-def open_url(url):
-    os.startfile(url)
+LOADER_DATA = "data/reframework/" + LOADER               # official build, same bytes as REFramework.zip's
 
 
 def read_config(path):
@@ -72,7 +69,7 @@ def set_values(rows, values):
 class Plugin(Base):
     id = "re_requiem"
     label = "Resident Evil Requiem (REFramework pak_mods)"
-    pages = {"reframework": LOADER_PAGE}                 # what the app's "open" API may open for this game
+    install_options = ("loader",)                        # what the app's install request may ask for
 
     def valid_dir(self, d):
         return bool(d) and os.path.isfile(os.path.join(d, EXE)) and os.path.isfile(os.path.join(d, BASE_PAK))
@@ -96,8 +93,8 @@ class Plugin(Base):
     def warnings(self, game_dir, build):
         out = []
         if not self.has_loader(game_dir):
-            out.append("Chưa thấy REFramework trong thư mục game. Game chỉ hiện tiếng Việt khi có REFramework: "
-                       "tải tệp RE9.zip ở trang chính thức, giải nén rồi chép dinput8.dll vào cạnh re9.exe.")
+            out.append("Chưa có REFramework trong thư mục game nên game chưa hiện tiếng Việt. "
+                       "Bấm \"Cài REFramework\" để app cài kèm.")
         made_for = self.profile.get("game_build", "")
         if build and made_for and build != made_for:
             out.append(f"Game đã cập nhật (bản {build}) khác bản mà Việt hóa này được làm cho (bản {made_for}). "
@@ -108,44 +105,57 @@ class Plugin(Base):
         build = registry.steam_build_id(game_dir, self.profile.get("steam_appid"))
         present, same = self._installed(game_dir)
         warn = self.warnings(game_dir, build)
-        action = None if self.has_loader(game_dir) else {"label": "Mở trang tải REFramework", "what": "reframework"}
+        ask = action = None
+        if not self.has_loader(game_dir):
+            about = ("Resident Evil Requiem chỉ hiện tiếng Việt khi có REFramework (công cụ mod mã nguồn mở của "
+                     "praydog). App sẽ tải nó cùng bản Việt hóa và chép tệp dinput8.dll vào cạnh re9.exe. "
+                     "Gỡ Việt hóa sẽ gỡ luôn tệp này.")
+            ask = {"title": "Cài kèm REFramework?", "body": about, "ok": "Cài cả REFramework",
+                   "alt": "Chỉ cài Việt hóa", "option": "loader"}
+            action = {"label": "Cài REFramework", "title": "Cài REFramework?", "body": about,
+                      "ok": "Cài REFramework", "option": "loader"}
+        common = {"warn": warn, "warn_action": action, "ask": ask, "build": build}
         if same:
-            return {"state": "patched", "detail": "Đã Việt hóa", "note": "", "warn": warn, "warn_action": action,
-                    "build": build}
+            return {"state": "patched", "detail": "Đã Việt hóa", "note": "", **common}
         note = "Có bản Việt hóa cũ trong thư mục pak_mods." if present else ""
-        return {"state": "clean", "detail": "Chưa Việt hóa", "note": note, "warn": warn, "warn_action": action,
-                "build": build}
+        return {"state": "clean", "detail": "Chưa Việt hóa", "note": note, **common}
 
     # -------------------------------------------------------------- install
-    def install(self, game_dir, log):
+    def install(self, game_dir, log, loader=False):
+        """loader: the player agreed to have REFramework copied in when the game folder has none."""
         if self.running():
             raise PatchError("Game đang chạy. Hãy thoát game rồi thử lại.")
-        if not self._installed(game_dir)[1]:
+        need_pak = not self._installed(game_dir)[1]
+        need_loader = loader and not self.has_loader(game_dir)
+        if need_pak or need_loader:
             with self.data.folder(log) as folder:
-                self._copy(os.path.join(folder, "data", NAME), game_dir, log)
-        else:
+                if need_pak:
+                    mods = os.path.join(game_dir, MODS)
+                    if not os.path.isdir(mods):
+                        os.makedirs(mods)
+                        self._remember(game_dir, {"made_mods": True})
+                    self._copy(os.path.join(folder, "data", NAME), os.path.join(mods, NAME), log)
+                if need_loader:
+                    dst = os.path.join(game_dir, LOADER)
+                    self._copy(os.path.join(folder, *LOADER_DATA.split("/")), dst, log)
+                    self._remember(game_dir, {"made_loader": cached_sha256(dst)})
+                    log("Đã cài REFramework.")
+        if not need_pak:
             log("Tệp Việt hóa đã có và đúng bản.")
         self._hide_menu(game_dir, log)
         if self.has_loader(game_dir):
             log("Xong! Mở game, để ngôn ngữ chữ là English để thấy bản Việt hóa.")
-            return
-        log("Đã chép bản Việt hóa, nhưng game còn cần REFramework. Đang mở trang tải chính thức: "
-            "tải RE9.zip, giải nén rồi chép dinput8.dll vào cạnh re9.exe. Không cần cài lại Việt hóa.")
-        try:
-            open_url(LOADER_PAGE)
-        except OSError:
-            log("Không mở được trình duyệt. Trang tải: " + LOADER_PAGE)
+        else:
+            log("Đã chép bản Việt hóa, nhưng game chỉ hiện tiếng Việt khi có REFramework. "
+                "Bấm \"Cài REFramework\" trên trang game khi bạn muốn cài.")
 
-    def _copy(self, source, game_dir, log):
+    def _copy(self, source, dst, log):
+        """Copy to dst through a temporary file, so the game never sees half a file."""
+        name = os.path.basename(dst)
         if not os.path.isfile(source):
-            raise PatchError(f"Thiếu dữ liệu Việt hóa: {NAME}")
-        mods = os.path.join(game_dir, MODS)
-        if not os.path.isdir(mods):
-            os.makedirs(mods)
-            self._remember(game_dir, {"made_mods": True})
-        dst = os.path.join(mods, NAME)
+            raise PatchError(f"Thiếu dữ liệu Việt hóa: {name}")
         tmp = dst + ".tmp"
-        log(f"Chép {NAME} ({os.path.getsize(source) // 1024} KB)…")
+        log(f"Chép {name} ({os.path.getsize(source) // 1024} KB)…")
         try:
             with open(source, "rb") as a, open(tmp, "wb") as b:
                 while True:
@@ -154,7 +164,7 @@ class Plugin(Base):
                         break
                     b.write(chunk)
             if os.path.getsize(tmp) != os.path.getsize(source):
-                raise PatchError(f"Chép {NAME} không đủ dung lượng.")
+                raise PatchError(f"Chép {name} không đủ dung lượng.")
             os.replace(tmp, dst)
         except Exception as e:
             if os.path.isfile(tmp):
@@ -232,6 +242,11 @@ class Plugin(Base):
                 os.remove(p)
                 removed += 1
         mine = self._forget(game_dir)
+        dll = os.path.join(game_dir, LOADER)
+        if mine.get("made_loader") and os.path.isfile(dll) and cached_sha256(dll) == mine["made_loader"]:
+            log("Xóa REFramework (dinput8.dll) mà app đã cài…")
+            os.remove(dll)
+            removed += 1
         self._restore_menu(game_dir, mine, log)
         if mine.get("made_mods") and os.path.isdir(mods) and not os.listdir(mods):
             os.rmdir(mods)

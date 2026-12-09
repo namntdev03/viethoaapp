@@ -229,7 +229,8 @@ class Api:
             if not d:
                 raise PatchError("Chưa chọn thư mục game.")
             kind = rest[0]
-            fn = (lambda log: pl.install(d, log)) if kind == "install" else (lambda log: pl.restore(d, log))
+            opts = {k: True for k in getattr(pl, "install_options", ()) if body.get(k) is True}   # what the player agreed to
+            fn = (lambda log: pl.install(d, log, **opts)) if kind == "install" else (lambda log: pl.restore(d, log))
             t = tasks.start(gid, kind, fn, on_finish=pl.invalidate)
             return {"task": t.id}
         if method == "GET" and rest == ["strings"]:
@@ -259,8 +260,6 @@ class Api:
                 os.startfile(d)
             elif what == "translation":
                 os.startfile(registry.translation_path(p))
-            elif what in getattr(pl, "pages", {}):     # a fixed page the game's plugin names, never one sent in
-                os.startfile(pl.pages[what])
             else:
                 raise PatchError("Không mở được.")
             return {"ok": True}

@@ -50,6 +50,11 @@ function toast(msg, err = false) {
 }
 
 function confirmDlg(title, body, okLabel, danger = false) {
+  return choiceDlg(title, body, okLabel, '', danger).then(r => r === 'ok');
+}
+
+// 'ok', 'alt' (the middle button, shown when altLabel is given) or '' when cancelled
+function choiceDlg(title, body, okLabel, altLabel = '', danger = false) {
   return new Promise(res => {
     const d = $('#confirmDlg');
     $('#cfTitle').textContent = title;
@@ -57,8 +62,10 @@ function confirmDlg(title, body, okLabel, danger = false) {
     const ok = $('#cfOk');
     ok.textContent = okLabel;
     ok.className = 'btn' + (danger ? ' btn-danger' : '');
+    $('#cfAlt').textContent = altLabel;
+    $('#cfAlt').hidden = !altLabel;
     d.returnValue = '';
-    d.addEventListener('close', () => res(d.returnValue === 'ok'), { once: true });
+    d.addEventListener('close', () => res(['ok', 'alt'].includes(d.returnValue) ? d.returnValue : ''), { once: true });
     d.showModal();
   });
 }
@@ -179,7 +186,7 @@ function renderOverview() {
   if (s.note) alerts.push(['', s.note + ' Hãy bấm cài lại.']);
   if (s.warn) alerts.push(['bad', s.warn, s.warn_action]);
   $('#alerts').innerHTML = alerts.map(a => `<div class="alert ${a[0]}" role="alert">${ic('alert')}<span>${esc(a[1])}</span>${a[2] ?
-    `<button type="button" class="btn alert-btn" data-act="page" data-what="${esc(a[2].what)}">${esc(a[2].label)}</button>` : ''}</div>`).join('');
+    `<button type="button" class="btn alert-btn" data-act="warn-action" ${S.busy[g.id] ? 'disabled' : ''}>${esc(a[2].label)}</button>` : ''}</div>`).join('');
 
   // Only touch the DOM when the content really changes: re-creating the spinner restarts its CSS animation (looks jerky)
   const taskKey = t && t.state === 'running' ? `${t.kind}:${t.game}` : '';
@@ -267,11 +274,17 @@ async function loadGames() {
 }
 
 // ------------------------------------------------------------------- tasks
-async function runTask(kind) {
+async function runTask(kind, body = {}) {
   const g = cur(); if (!g) return;
   if (kind === 'restore' && !(await confirmDlg('Gỡ Việt hóa?', `Khôi phục các tệp gốc của ${g.name} từ bản sao lưu.`, 'Gỡ Việt hóa', true))) return;
+  const ask = st(g.id).ask;                                // e.g. a tool the game needs, installed only if the player agrees
+  if (kind === 'install' && ask && !(ask.option in body)) {
+    const c = await choiceDlg(ask.title, ask.body, ask.ok, ask.alt);
+    if (!c) return;
+    body = { ...body, [ask.option]: c === 'ok' };
+  }
   let r;
-  try { r = await api(`/games/${g.id}/${kind}`, { method: 'POST', body: {} }); }
+  try { r = await api(`/games/${g.id}/${kind}`, { method: 'POST', body }); }
   catch (e) { toast(e.message, true); return; }
   S.busy[g.id] = true;
   S.task = { id: r.task, game: g.id, kind, state: 'running' };
@@ -353,7 +366,11 @@ document.addEventListener('click', async e => {
     case 'library': return showLibrary();
     case 'install': return runTask('install');
     case 'restore': return runTask('restore');
-    case 'page': try { await api(`/games/${g.id}/open`, { method: 'POST', body: { what: b.dataset.what } }); } catch (x) { toast(x.message, true); } return;
+    case 'warn-action': {                                    // e.g. install a tool the game needs, after asking
+      const a = st(g.id).warn_action; if (!a) return;
+      if (await confirmDlg(a.title, a.body, a.ok)) runTask('install', { [a.option]: true });
+      return;
+    }
     case 'folder': try { await api(`/games/${g.id}/open`, { method: 'POST', body: { what: 'folder' } }); } catch (x) { toast(x.message, true); } return;
     case 'dir': {
       try {

@@ -1,4 +1,5 @@
-"""Resident Evil Requiem: the archive in pak_mods, and REFramework's start-up menu put back on restore."""
+"""Resident Evil Requiem: the archive in pak_mods, REFramework installed only on consent, its start-up menu put back
+on restore."""
 import os
 import sys
 import unittest
@@ -8,6 +9,7 @@ from test_gamedata import Case, read, write  # noqa: E402
 
 from core.plugins import re_requiem  # noqa: E402
 
+DLL = re_requiem.LOADER_DATA[len("data/"):]
 PLAYER_CONFIG = ("Camera_FOV=81.000000\nREFrameworkConfig_MenuKey_V2=45\nREFrameworkConfig_MenuOpen=true\n"
                  "REFrameworkConfig_RememberMenuState=false\nScene_TimeScale=1.000000\n")
 
@@ -16,19 +18,17 @@ class ReRequiem(Case):
     def setUp(self):
         super().setUp()
         self.record, re_requiem.RECORD = re_requiem.RECORD, os.path.join(self.root, "state", "re_requiem.json")
-        self.opened, self.open_url = [], re_requiem.open_url
-        re_requiem.open_url = self.opened.append
         self.game = os.path.join(self.root, "game")
         write(os.path.join(self.game, re_requiem.EXE), b"exe")
         write(os.path.join(self.game, re_requiem.BASE_PAK), b"pak")
 
     def tearDown(self):
-        re_requiem.RECORD, re_requiem.open_url = self.record, self.open_url
+        re_requiem.RECORD = self.record
         super().tearDown()
 
     def plugin(self):
         profile, net, _meta, _url = self.published(game_id="re", plugin="re_requiem",
-                                                   files={re_requiem.NAME: b"vi" * 50})
+                                                   files={re_requiem.NAME: b"vi" * 50, DLL: b"ref" * 40})
         p = re_requiem.Plugin(profile)
         p._data = self.data(profile, net)
         p.running = lambda: False
@@ -50,10 +50,10 @@ class ReRequiem(Case):
         self.assertIn("REFrameworkConfig_MenuOpen=false\n", cfg)
         self.assertIn("Camera_FOV=81.000000\n", cfg)
         s = p.status(self.game)
-        self.assertEqual((s["state"], s["warn"], s["warn_action"]), ("patched", "", None))
-        self.assertEqual(self.opened, [], "REFramework is there: no page is opened")
+        self.assertEqual((s["state"], s["warn"], s["warn_action"], s["ask"]), ("patched", "", None, None))
         p.restore(self.game, self.logs.append)
         self.assertEqual(read(self.config()).decode(), PLAYER_CONFIG)
+        self.assertEqual(read(os.path.join(self.game, re_requiem.LOADER)), b"dll", "the player's REFramework stays")
         self.assertFalse(os.path.exists(os.path.join(self.game, "pak_mods")), "the app made pak_mods, so it goes")
 
     def test_a_menu_setting_the_player_chose_is_left_alone(self):
@@ -78,23 +78,45 @@ class ReRequiem(Case):
         p.restore(self.game, self.logs.append)
         self.assertEqual(read(self.config()).decode(), changed)
 
-    def test_without_reframework_it_installs_opens_the_official_page_and_warns(self):
+    def test_without_consent_reframework_is_not_installed(self):
         p = self.plugin()
-        self.assertEqual(p.status(self.game)["warn_action"]["what"], "reframework")
-        p.install(self.game, self.logs.append)
-        self.assertEqual(self.opened, [re_requiem.LOADER_PAGE])
-        self.assertEqual(p.pages["reframework"], re_requiem.LOADER_PAGE)
-        self.assertTrue(re_requiem.LOADER_PAGE.startswith("https://github.com/praydog/"))
+        s = p.status(self.game)
+        self.assertEqual((s["ask"]["option"], s["warn_action"]["option"]), ("loader", "loader"))
+        p.install(self.game, self.logs.append)                          # the player chose "only the translation"
+        self.assertFalse(os.path.exists(os.path.join(self.game, re_requiem.LOADER)))
         cfg = read(self.config()).decode()                              # ready for REFramework's first start
         self.assertEqual(cfg, "REFrameworkConfig_RememberMenuState=true\nREFrameworkConfig_MenuOpen=false\n")
         s = p.status(self.game)
         self.assertEqual(s["state"], "patched")
         self.assertIn("REFramework", s["warn"])
-        write(os.path.join(self.game, re_requiem.LOADER), b"dll")      # the player copied it in
+        p.install(self.game, self.logs.append, loader=True)             # later, from the warning's button
+        self.assertEqual(read(os.path.join(self.game, re_requiem.LOADER)), b"ref" * 40)
         s = p.status(self.game)
-        self.assertEqual((s["state"], s["warn"], s["warn_action"]), ("patched", "", None))
+        self.assertEqual((s["state"], s["warn"], s["warn_action"], s["ask"]), ("patched", "", None, None))
+
+    def test_reframework_installed_with_the_translation_and_removed_with_it(self):
+        p = self.plugin()
+        p.install(self.game, self.logs.append, loader=True)
+        self.assertEqual(read(os.path.join(self.game, re_requiem.LOADER)), b"ref" * 40)
+        self.assertEqual(read(os.path.join(self.game, "pak_mods", re_requiem.NAME)), b"vi" * 50)
+        self.assertFalse(any(n.endswith(".tmp") for n in os.listdir(self.game)))
         p.restore(self.game, self.logs.append)
-        self.assertEqual(sorted(os.listdir(self.game)), sorted([re_requiem.LOADER, re_requiem.BASE_PAK, re_requiem.EXE]))
+        self.assertEqual(sorted(os.listdir(self.game)), sorted([re_requiem.BASE_PAK, re_requiem.EXE]))
+
+    def test_reframework_the_player_replaced_is_kept_on_restore(self):
+        p = self.plugin()
+        p.install(self.game, self.logs.append, loader=True)
+        write(os.path.join(self.game, re_requiem.LOADER), b"newer build")
+        p.restore(self.game, self.logs.append)
+        self.assertEqual(read(os.path.join(self.game, re_requiem.LOADER)), b"newer build")
+
+    def test_an_existing_reframework_is_never_overwritten(self):
+        write(os.path.join(self.game, re_requiem.LOADER), b"dll")
+        p = self.plugin()
+        p.install(self.game, self.logs.append, loader=True)
+        self.assertEqual(read(os.path.join(self.game, re_requiem.LOADER)), b"dll")
+        p.restore(self.game, self.logs.append)
+        self.assertEqual(read(os.path.join(self.game, re_requiem.LOADER)), b"dll")
 
 
 if __name__ == "__main__":
