@@ -1,0 +1,25 @@
+{
+  "id": "dying_light",
+  "name": "Dying Light",
+  "plugin": "dying_light",
+  "steam_appid": "239140",
+  "install_dir": "Dying Light",
+  "exe": "DyingLightGame.exe",
+  "process_exe": "DyingLightGame.exe",
+  "game_build": "24076292",
+  "translation": "strings_vi.csv",
+  "accent": "#E0A526",
+  "summary": "Parkour và sinh tồn giữa thành phố Harran đầy zombie, của Techland (bản PC Steam, phiên bản 1.55).",
+  "how_to": [
+    "Thoát game rồi bấm “Cài Việt hóa” (app sẽ nhắc bạn về cảnh báo “dữ liệu đã bị chỉnh sửa” trước khi cài).",
+    "Trong Steam: chuột phải Dying Light → Thuộc tính → Ngôn ngữ → English. Trong game để ngôn ngữ English: toàn bộ chữ sẽ hiện tiếng Việt."
+  ],
+  "notes": [
+    "Dịch toàn bộ ~19.100 câu: menu, nhiệm vụ, vật phẩm, hướng dẫn, thoại phụ đề, nhật ký và hai bản mở rộng The Following và The Bozak Horde. Giọng nói giữ nguyên tiếng Anh.",
+    "Tên riêng, tên chế độ, tên bản mở rộng và tên zombie đặc trưng (Biter, Viral, Volatile, Goon, Demolisher…) giữ nguyên tiếng Anh.",
+    "Dying Light kiểm tra tệp dữ liệu của chính nó. Việt hóa phải thay tệp DW/DataEn.pak (thêm font có dấu), nên game sẽ báo “dữ liệu đã bị chỉnh sửa” và chơi chung (co-op) bị hạn chế khi dùng bản Việt hóa.",
+    "Việt hóa chỉ đổi chữ: file lưu, tiến trình, thành tựu và cài đặt không bị ảnh hưởng. Các tệp gốc được lưu cạnh tệp mới (đuôi .vhg_orig); gỡ Việt hóa sẽ trả lại đúng tệp gốc.",
+    "Nếu bạn dùng Steam “Verify integrity of game files”, Steam sẽ trả tệp gốc về và bạn cần bấm cài lại.",
+    "Bản Việt hóa làm cho bản game Steam 24076292 (v1.55.0). Chưa hỗ trợ bản GOG/Epic."
+  ]
+}
