@@ -1,0 +1,22 @@
+{
+  "id": "ant-mill",
+  "name": "Ant Mill Inc",
+  "plugin": "ant_mill",
+  "steam_appid": "3399660",
+  "install_dir": "Ant mill",
+  "exe": "Ant Mill Inc.exe",
+  "translation": "strings_vi.csv",
+  "accent": "#C8641E",
+  "summary": "Game nuôi đàn kiến, xây tổ và chống lại Cơn Đói của NorthStarLight (bản PC Steam, Unity).",
+  "how_to": [
+    "Thoát game rồi bấm “Cài Việt hóa”.",
+    "Mở game, vào Settings → Game → Language và chọn “Tiếng Việt”."
+  ],
+  "notes": [
+    "Dịch toàn bộ ~1.860 dòng: menu, nâng cấp, mô tả, chế độ tự do, kịch bản và lời thoại của các sinh vật.",
+    "Game không có sẵn tiếng Việt nên bản dịch dùng vị trí tiếng Bồ Đào Nha (Brasil) và đổi nhãn thành “Tiếng Việt”; các ngôn ngữ khác giữ nguyên. Phông của game đã hiển thị được chữ có dấu.",
+    "Chỉ thay chữ; không đụng tới file lưu game, tiến trình, thành tựu, cài đặt hay lối chơi.",
+    "Tệp gốc được sao lưu trước khi cài; gỡ Việt hóa sẽ trả lại đúng tệp gốc. Sau khi gỡ, hãy chọn lại ngôn ngữ trong game.",
+    "Nếu Steam cập nhật hoặc xác minh tệp game, hãy bấm cài lại."
+  ]
+}

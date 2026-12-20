@@ -99,11 +99,12 @@ class Plugin:
 
 
 def get_plugin(profile):
-    from . import dead_space_2, grounded, leaf_it_alone, planet_crafter, re_requiem, text_table, under_the_waves
+    from . import ant_mill, dead_space_2, grounded, leaf_it_alone, planet_crafter, re_requiem, text_table, under_the_waves
     table = {leaf_it_alone.Plugin.id: leaf_it_alone.Plugin, text_table.Plugin.id: text_table.Plugin,
              dead_space_2.Plugin.id: dead_space_2.Plugin, grounded.Plugin.id: grounded.Plugin,
              planet_crafter.Plugin.id: planet_crafter.Plugin, under_the_waves.Plugin.id: under_the_waves.Plugin,
-             re_requiem.Plugin.id: re_requiem.Plugin}
+             re_requiem.Plugin.id: re_requiem.Plugin,
+             ant_mill.Plugin.id: ant_mill.Plugin}
     cls = table.get(profile["plugin"])
     if cls is None:
         raise PatchError(f"Không có plugin '{profile['plugin']}'.")
