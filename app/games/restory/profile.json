@@ -1,0 +1,22 @@
+{
+  "id": "restory",
+  "name": "ReStory: Chill Electronics Repairs",
+  "plugin": "restory",
+  "steam_appid": "3812600",
+  "install_dir": "Restory",
+  "exe": "Restory.exe",
+  "translation": "strings_vi.csv",
+  "accent": "#E0607E",
+  "summary": "Game mở tiệm sửa đồ điện tử ở Akihabara đầu những năm 2000 của Mandragora (bản PC Steam, Unity).",
+  "how_to": [
+    "Thoát game rồi bấm “Cài Việt hóa”.",
+    "Mở game, vào Settings → Language và chọn “Tiếng Việt”."
+  ],
+  "notes": [
+    "Dịch toàn bộ ~3.260 dòng: giao diện, mô tả đồ vật, email, tin rao, đánh giá, thành tựu trong game và lời thoại. Trò Tanks và danh sách người làm game giữ nguyên tiếng Anh như ở mọi ngôn ngữ khác.",
+    "Tiếng Việt được thêm thành một ngôn ngữ riêng; các ngôn ngữ có sẵn giữ nguyên. Phông pixel của game được bổ sung chữ có dấu.",
+    "Chỉ thêm chữ và phông; không đụng tới file lưu game, tiến trình, thành tựu, cài đặt hay lối chơi.",
+    "Tệp gốc được sao lưu trước khi cài; gỡ Việt hóa sẽ trả lại đúng tệp gốc. Trước khi gỡ, hãy đổi game sang ngôn ngữ khác; nếu quên, chỉ cần chọn lại ngôn ngữ trong Settings.",
+    "Nếu Steam cập nhật hoặc xác minh tệp game, hãy bấm cài lại."
+  ]
+}
