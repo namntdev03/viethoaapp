@@ -2,6 +2,7 @@
 The layout was verified byte-for-byte against a container produced by UnrealPak (see tools/grounded_verify_writer.py)."""
 import hashlib
 import struct
+import zlib
 
 BLOCK = 65536
 MAGIC = b"-==--==--==--==-"
@@ -113,19 +114,38 @@ def build_container(chunks, paths, container_id, header_template):
     return bytes(utoc), bytes(ucas)
 
 
-# ---------------------------------------------------------------- .pak (version 3, uncompressed)
+# ---------------------------------------------------------------- .pak (version 3)
 PAK_MAGIC = 0x5A6F12E1
 
 
-def build_pak(files, mount="../../../"):
-    """files: list of (relative path, bytes). Returns the .pak bytes."""
+def build_pak(files, mount="../../../", compress=False):
+    """files: list of (relative path, bytes). Returns the .pak bytes. With compress, entries that shrink are stored
+    as zlib blocks (version 3 layout: absolute block offsets)."""
     body = bytearray()
     index = bytearray(_fstr(mount) + struct.pack("<i", len(files)))
     for path, data in files:
         off = len(body)
-        sha = hashlib.sha1(data).digest()
-        rec = lambda o: struct.pack("<QQQi", o, len(data), len(data), 0) + sha + struct.pack("<BI", 0, 0)
-        body += rec(0) + data
+        parts = []
+        if compress and len(data) > BLOCK:
+            parts = [zlib.compress(data[i:i + BLOCK], 9) for i in range(0, len(data), BLOCK)]
+            if sum(map(len, parts)) > len(data) * 9 // 10:
+                parts = []
+        stored = b"".join(parts) if parts else data
+        sha = hashlib.sha1(stored).digest()
+        head = 8 * 3 + 4 + 20 + (4 + 16 * len(parts) if parts else 0) + 5
+        blocks, at = bytearray(), off + head
+        for part in parts:
+            blocks += struct.pack("<qq", at, at + len(part))
+            at += len(part)
+
+        def rec(o):
+            r = struct.pack("<QQQi", o, len(stored), len(data), 1 if parts else 0) + sha
+            if parts:
+                r += struct.pack("<i", len(parts)) + bytes(blocks)
+            return r + struct.pack("<BI", 0, BLOCK if parts else 0)
+
+        assert len(rec(0)) == head
+        body += rec(0) + stored
         index += _fstr(path) + rec(off)
     idx_off = len(body)
     foot = struct.pack("<IIQQ", PAK_MAGIC, 3, idx_off, len(index)) + hashlib.sha1(bytes(index)).digest()

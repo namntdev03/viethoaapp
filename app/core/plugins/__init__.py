@@ -37,7 +37,8 @@ def process_running(exe_name):
     if not exe_name:
         return False
     try:
-        out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {exe_name}", "/NH"],
+        # CSV: the default table cuts image names at 25 characters, so long "...-Win64-Shipping.exe" never matched
+        out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {exe_name}", "/NH", "/FO", "CSV"],
                              capture_output=True, text=True, creationflags=0x08000000).stdout
         return exe_name.lower() in out.lower()
     except Exception:
@@ -99,13 +100,14 @@ class Plugin:
 
 
 def get_plugin(profile):
-    from . import (ant_mill, dead_space_2, dying_light, grounded, leaf_it_alone, planet_crafter, re_requiem, restory,
-                   text_table, under_the_waves)
+    from . import (ant_mill, dead_space_2, dying_light, grounded, leaf_it_alone, planet_crafter, poppy_playtime, re_requiem,
+                   restory, text_table, under_the_waves)
     table = {leaf_it_alone.Plugin.id: leaf_it_alone.Plugin, text_table.Plugin.id: text_table.Plugin,
              dead_space_2.Plugin.id: dead_space_2.Plugin, grounded.Plugin.id: grounded.Plugin,
              planet_crafter.Plugin.id: planet_crafter.Plugin, under_the_waves.Plugin.id: under_the_waves.Plugin,
              re_requiem.Plugin.id: re_requiem.Plugin, dying_light.Plugin.id: dying_light.Plugin,
-             ant_mill.Plugin.id: ant_mill.Plugin, restory.Plugin.id: restory.Plugin}
+             ant_mill.Plugin.id: ant_mill.Plugin, restory.Plugin.id: restory.Plugin,
+             poppy_playtime.Plugin.id: poppy_playtime.Plugin}
     cls = table.get(profile["plugin"])
     if cls is None:
         raise PatchError(f"Không có plugin '{profile['plugin']}'.")
