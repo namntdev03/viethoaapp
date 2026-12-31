@@ -123,7 +123,7 @@ function renderSidebar() {
     const cap = S.art[g.id + ':capsule'];
     return `<button type="button" class="game-item" data-id="${esc(g.id)}" aria-current="${S.view === 'game' && g.id === S.id}" style="--game:${esc(g.accent)}">
       <span class="thumb" aria-hidden="true">${initial(g)}${cap ? `<img alt="" src="${cap}">` : ''}</span>
-      <span><span class="gi-name">${esc(g.name)}</span>
+      <span><span class="gi-name" title="${esc(g.name)}">${esc(g.name)}</span>
       <span class="gi-sub"><i class="dot ${dotClass(s)}"></i>${s.state === 'running' ? 'Game đang chạy' : `Bản dịch ${percent(g)}%`}</span></span></button>`;
   }).join('') || `<p class="side-empty">${checking ? 'Đang kiểm tra…' : 'Chưa cài game nào. Chọn một game trong thư viện để cài.'}</p>`);
 }
@@ -391,6 +391,45 @@ document.addEventListener('click', async e => {
 });
 $('#gameSearch').addEventListener('input', renderLibrary);
 window.addEventListener('focus', () => { if (S.view === 'library') refreshAll(); });      // e.g. back from Steam
+
+// ------------------------------------------------------------- sidebar width
+const SIDE = { def: 300, min: 260, max: 480 };
+const sideHandle = $('#sideResize');
+const sideWidth = () => Math.round($('.sidebar').getBoundingClientRect().width);
+function setSideWidth(w) {
+  const max = Math.max(SIDE.min, Math.min(SIDE.max, window.innerWidth - 600));
+  w = Math.round(Math.max(SIDE.min, Math.min(max, w)));
+  document.documentElement.style.setProperty('--side-w', w + 'px');
+  sideHandle.setAttribute('aria-valuenow', w);
+  return w;
+}
+function saveSideWidth(w) {
+  store.set('vh_side_w', w);
+  api('/settings', { method: 'POST', body: { side_width: w } }).catch(() => {});
+}
+sideHandle.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  e.preventDefault();
+  const left = $('#app').getBoundingClientRect().left;
+  let dragged = null;
+  const move = ev => { dragged = setSideWidth(ev.clientX - left); };
+  sideHandle.setPointerCapture(e.pointerId);
+  $('#app').classList.add('resizing');
+  sideHandle.addEventListener('pointermove', move);
+  sideHandle.addEventListener('lostpointercapture', () => {
+    sideHandle.removeEventListener('pointermove', move);
+    $('#app').classList.remove('resizing');
+    if (dragged) saveSideWidth(dragged);
+  }, { once: true });
+});
+sideHandle.addEventListener('dblclick', () => saveSideWidth(setSideWidth(SIDE.def)));
+sideHandle.addEventListener('keydown', e => {
+  const to = { ArrowLeft: sideWidth() - 16, ArrowRight: sideWidth() + 16, Home: SIDE.min, End: SIDE.max }[e.key];
+  if (to === undefined) return;
+  e.preventDefault();
+  saveSideWidth(setSideWidth(to));
+});
+sideHandle.setAttribute('aria-valuenow', sideWidth());
 
 // ------------------------------------------------------------------ settings
 function currentTheme() { const t = store.get('vh_theme'); return t === 'dark' || t === 'light' ? t : 'system'; }

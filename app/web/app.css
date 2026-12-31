@@ -71,7 +71,13 @@ svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; s
 .game-list { overscroll-behavior: contain; }
 @media (prefers-reduced-motion: reduce) { .main { scroll-behavior: auto; } }
 
-.app { display: grid; grid-template-columns: 300px 1fr; height: 100vh; }
+/* --side-w is what the player dragged the sidebar to; a small window still keeps room for the page */
+.app { --side: min(var(--side-w, 300px), max(260px, calc(100vw - 600px))); position: relative; display: grid; grid-template-columns: var(--side) minmax(0, 1fr); height: 100vh; }
+.app.resizing { cursor: col-resize; user-select: none; -webkit-user-select: none; }
+.side-resize { position: absolute; top: 0; bottom: 0; left: calc(var(--side) - 5px); width: 10px; z-index: 5; cursor: col-resize; touch-action: none; }
+.side-resize::after { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; background: transparent; transition: background-color .15s; }
+.side-resize:hover::after, .side-resize:focus-visible::after, .resizing .side-resize::after { background: var(--accent); }
+.side-resize:focus-visible { outline: none; }
 
 /* ---------- title bar (native shell window only) ---------- */
 :root { --tb: 38px; }
@@ -126,13 +132,14 @@ html.shell .app { height: calc(100vh - var(--tb)); }
 .field-search input::placeholder { color: var(--muted-fg); }
 .grow { flex: 1; min-width: 180px; }
 
-.game-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin: 0 -6px; padding: 2px 6px; }
-.game-item { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; text-align: left; width: 100%; padding: 8px; border: 1px solid transparent; border-radius: 14px; background: transparent; cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
+.game-list { flex: 1; overflow-x: hidden; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin: 0 -6px; padding: 2px 6px; }
+.game-item { display: grid; grid-template-columns: 44px minmax(0, 1fr); flex: none; gap: 12px; align-items: center; text-align: left; width: 100%; padding: 8px; border: 1px solid transparent; border-radius: 14px; background: transparent; cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
 .game-item:hover { background: var(--card); transform: translateY(-1px); }
 .game-item[aria-current="true"] { background: var(--card-2); border-color: var(--border-strong); }
 .thumb { width: 44px; height: 58px; border-radius: 9px; background: linear-gradient(145deg, var(--game, var(--accent)), color-mix(in srgb, var(--game, var(--accent)) 45%, #000)); display: grid; place-items: center; font-weight: 700; font-size: 20px; color: #0b1220; overflow: hidden; position: relative; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
 .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.gi-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+/* up to two lines, then an ellipsis: a long name must never widen the list */
+.gi-name { font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 .gi-sub { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted-fg); margin-top: 2px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted-fg); flex: none; }
 .dot.patched { background: var(--accent); } .dot.warn { background: var(--warn); } .dot.bad { background: var(--danger); }
@@ -172,7 +179,7 @@ html.shell .app { height: calc(100vh - var(--tb)); }
 .lib-head p { margin-top: 4px; font-size: 13.5px; }
 .lib-head .field-search { width: min(100%, 300px); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 24px 18px; }
-.game-card { display: flex; flex-direction: column; gap: 4px; min-width: 0; max-width: 240px; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
+.game-card { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; max-width: 240px; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
 .cover { position: relative; display: grid; place-items: center; aspect-ratio: 2 / 3; margin-bottom: 8px; overflow: hidden; border-radius: 16px; border: 1px solid var(--border);
   background: linear-gradient(145deg, var(--game, var(--accent)), color-mix(in srgb, var(--game, var(--accent)) 45%, #000)); box-shadow: 0 12px 28px rgba(0, 0, 0, .3); transition: transform .18s, box-shadow .18s, border-color .18s; }
 .cover-initial { font-size: 56px; font-weight: 800; color: #0b1220; }
@@ -298,6 +305,7 @@ dialog::backdrop { background: rgba(2, 6, 23, .62); backdrop-filter: blur(3px); 
 @media (max-width: 860px) {
   body { overflow: auto; }
   .app { grid-template-columns: 1fr; height: auto; }
+  .side-resize { display: none; }
   .sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
   .game-list { max-height: 210px; }
   .hero-body, .body, .library { padding-left: 16px; padding-right: 16px; }

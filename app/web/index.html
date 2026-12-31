@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark light"><title>VietHoaGame</title>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<script>try{var t=localStorage.getItem('vh_theme');if(!t){t=new URLSearchParams(location.search).get('th');if(t==='dark'||t==='light')localStorage.setItem('vh_theme',t)}if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('vh_theme');if(!t){t=new URLSearchParams(location.search).get('th');if(t==='dark'||t==='light')localStorage.setItem('vh_theme',t)}if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;var w=+(localStorage.getItem('vh_side_w')||new URLSearchParams(location.search).get('sw'));if(w>=260&&w<=480){localStorage.setItem('vh_side_w',w);document.documentElement.style.setProperty('--side-w',w+'px')}}catch(e){}</script>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -46,6 +46,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></svg>Cài đặt
     </button>
   </aside>
+  <div class="side-resize" id="sideResize" role="separator" aria-orientation="vertical" aria-label="Độ rộng cột bên" aria-valuemin="260" aria-valuemax="480" tabindex="0" title="Kéo để đổi độ rộng, bấm đúp để về mặc định"></div>
 
   <main class="main" id="main" tabindex="-1">
     <section id="empty" class="empty" hidden>

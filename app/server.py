@@ -168,6 +168,9 @@ class Api:
         if method == "POST" and parts == ["settings"]:
             if body.get("theme") in ("dark", "light", "system"):
                 registry.set_setting("theme", body["theme"])      # used to paint the window frame on the next launch
+            width = body.get("side_width")
+            if type(width) is int and 260 <= width <= 480:       # the sidebar as the player dragged it
+                registry.set_setting("side_width", width)
             return {"ok": True}
         if method == "POST" and parts == ["pick"]:
             return {"path": pick_path(body.get("kind", "folder"), body.get("start"))}
@@ -454,12 +457,17 @@ def shell_ok():
         return False
 
 
+def saved_look():
+    """What the page needs before it can draw: each launch has a new port, so the page's own storage starts empty."""
+    return f"&th={registry.get_setting('theme', 'system')}&sw={registry.get_setting('side_width', 300)}"
+
+
 def show_window(url):
     """Show the app window. Returns when the window is closed (own window) or right away (Edge fallback)."""
     if shell_ok():
         from core import shell
         try:
-            shell.run(url + "&th=" + registry.get_setting("theme", "system"))
+            shell.run(url + saved_look())
             return
         except Exception as e:                                 # noqa: BLE001
             print("Cửa sổ riêng lỗi, dùng Edge:", e, flush=True)
