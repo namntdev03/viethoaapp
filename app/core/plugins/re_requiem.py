@@ -69,6 +69,7 @@ def set_values(rows, values):
 class Plugin(Base):
     id = "re_requiem"
     label = "Resident Evil Requiem (REFramework pak_mods)"
+    safety = "Không sửa tệp gốc"
     install_options = ("loader",)                        # what the app's install request may ask for
 
     def valid_dir(self, d):

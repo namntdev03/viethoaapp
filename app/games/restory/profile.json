@@ -9,8 +9,21 @@
   "accent": "#E0607E",
   "summary": "Game mở tiệm sửa đồ điện tử ở Akihabara đầu những năm 2000 của Mandragora (bản PC Steam, Unity).",
   "how_to": [
-    "Thoát game rồi bấm “Cài Việt hóa”.",
-    "Mở game, vào Settings → Language và chọn “Tiếng Việt”."
+    {
+      "icon": "power",
+      "title": "Chuẩn bị",
+      "text": "Thoát hẳn game trước khi bấm cài đặt để tránh xung đột tệp."
+    },
+    {
+      "icon": "download",
+      "title": "Cài Việt hóa",
+      "text": "Bấm “Cài Việt hóa”. Nếu Steam cập nhật hoặc xác minh tệp game, hãy bấm cài lại."
+    },
+    {
+      "icon": "languages",
+      "title": "Kích hoạt trong game",
+      "text": "Vào Settings → Language và chọn “Tiếng Việt”."
+    }
   ],
   "notes": [
     "Dịch toàn bộ ~3.260 dòng: giao diện, mô tả đồ vật, email, tin rao, đánh giá, thành tựu trong game và lời thoại. Trò Tanks và danh sách người làm game giữ nguyên tiếng Anh như ở mọi ngôn ngữ khác.",

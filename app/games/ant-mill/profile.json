@@ -9,8 +9,21 @@
   "accent": "#C8641E",
   "summary": "Game nuôi đàn kiến, xây tổ và chống lại Cơn Đói của NorthStarLight (bản PC Steam, Unity).",
   "how_to": [
-    "Thoát game rồi bấm “Cài Việt hóa”.",
-    "Mở game, vào Settings → Game → Language và chọn “Tiếng Việt”."
+    {
+      "icon": "power",
+      "title": "Chuẩn bị",
+      "text": "Thoát hẳn game trước khi bấm cài đặt để tránh xung đột tệp."
+    },
+    {
+      "icon": "download",
+      "title": "Cài Việt hóa",
+      "text": "Bấm “Cài Việt hóa”. Nếu Steam cập nhật hoặc xác minh tệp game, hãy bấm cài lại."
+    },
+    {
+      "icon": "languages",
+      "title": "Kích hoạt trong game",
+      "text": "Vào Settings → Game → Language và chọn “Tiếng Việt”."
+    }
   ],
   "notes": [
     "Dịch toàn bộ ~1.860 dòng: menu, nâng cấp, mô tả, chế độ tự do, kịch bản và lời thoại của các sinh vật.",

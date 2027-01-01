@@ -47,6 +47,7 @@ def _sha(path):
 class Plugin(Base):
     id = "dying_light"
     label = "Dying Light (thay DataEn.pak)"
+    safety = "Sao lưu gốc tự động"
     install_options = ("modified",)                       # the player agreed to the "modified data" warning
 
     def valid_dir(self, d):

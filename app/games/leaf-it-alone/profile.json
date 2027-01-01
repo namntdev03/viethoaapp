@@ -9,9 +9,21 @@
   "accent": "#E9994E",
   "summary": "Game dọn lá thư giãn của Eternity (Unity 6, IL2CPP).",
   "how_to": [
-    "Thoát game rồi bấm “Cài Việt hóa”.",
-    "Mở game, vào Settings › General › Language.",
-    "Chọn “Tiếng Việt” rồi bấm Apply."
+    {
+      "icon": "power",
+      "title": "Chuẩn bị",
+      "text": "Thoát hẳn game trước khi bấm cài đặt để tránh xung đột tệp."
+    },
+    {
+      "icon": "download",
+      "title": "Cài Việt hóa",
+      "text": "Bấm “Cài Việt hóa”. Nếu Steam cập nhật hoặc xác minh tệp game, hãy bấm cài lại."
+    },
+    {
+      "icon": "languages",
+      "title": "Kích hoạt trong game",
+      "text": "Vào Settings → General → Language, chọn “Tiếng Việt” rồi bấm Apply."
+    }
   ],
   "notes": [
     "Bản Việt hóa dùng chỗ của tiếng Séc (Czech) trong game.",

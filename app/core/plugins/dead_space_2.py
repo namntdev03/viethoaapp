@@ -24,6 +24,7 @@ FILES = {618: "fonts_container.bin", 1796: "lh2_container.bin"}
 class Plugin(Base):
     id = "dead_space_2"
     label = "Dead Space 2 (kho BIGH)"
+    safety = "Gỡ về đúng bản gốc"
 
     def __init__(self, profile):
         super().__init__(profile)

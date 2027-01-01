@@ -9,8 +9,21 @@
   "accent": "#E8793A",
   "summary": "Sinh tồn và cải tạo hành tinh hoang vắng của Miju Games (bản PC Steam, Unity).",
   "how_to": [
-    "Thoát game rồi bấm “Cài Việt hóa”.",
-    "Mở game, vào Tùy chọn → Ngôn ngữ và chọn “Tiếng Việt”: toàn bộ chữ trong game sẽ hiện tiếng Việt."
+    {
+      "icon": "power",
+      "title": "Chuẩn bị",
+      "text": "Thoát hẳn game trước khi bấm cài đặt để tránh xung đột tệp."
+    },
+    {
+      "icon": "download",
+      "title": "Cài Việt hóa",
+      "text": "Bấm “Cài Việt hóa”. Nếu Steam cập nhật hoặc xác minh tệp game, hãy bấm cài lại."
+    },
+    {
+      "icon": "languages",
+      "title": "Kích hoạt trong game",
+      "text": "Vào Tùy chọn → Ngôn ngữ và chọn “Tiếng Việt”."
+    }
   ],
   "notes": [
     "Dịch toàn bộ ~2.070 dòng chữ (menu, vật phẩm, mô tả, tin nhắn, nhật ký, kết thúc) của game gốc và các DLC (Humble, Selenea, Aqualis, Toxicity, Skeo…).",

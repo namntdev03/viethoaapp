@@ -270,6 +270,7 @@ def _write(path, data):
 class Plugin(Base):
     id = "restory"
     label = "ReStory (Unity)"
+    safety = "Sao lưu gốc tự động"
 
     def __init__(self, profile):
         super().__init__(profile)

@@ -10,8 +10,21 @@
   "accent": "#7BC043",
   "summary": "Sinh tồn trong sân sau của Obsidian: bạn bị thu nhỏ bằng côn trùng (bản PC Steam, UE 4.27).",
   "how_to": [
-    "Thoát game rồi bấm “Cài Việt hóa”.",
-    "Trong game, để ngôn ngữ là English (US): toàn bộ chữ và thoại sẽ hiện tiếng Việt."
+    {
+      "icon": "power",
+      "title": "Chuẩn bị",
+      "text": "Thoát hẳn game trước khi bấm cài đặt để tránh xung đột tệp."
+    },
+    {
+      "icon": "download",
+      "title": "Cài Việt hóa",
+      "text": "Bấm “Cài Việt hóa”. Nếu Steam cập nhật hoặc xác minh tệp game, hãy bấm cài lại."
+    },
+    {
+      "icon": "languages",
+      "title": "Kích hoạt trong game",
+      "text": "Để ngôn ngữ là English (US): chữ và thoại sẽ hiện tiếng Việt."
+    }
   ],
   "notes": [
     "Dịch toàn bộ ~13.700 chuỗi (menu, nhiệm vụ, vật phẩm, thoại, nhật ký, thành tựu) và thêm chữ có dấu vào font của game.",

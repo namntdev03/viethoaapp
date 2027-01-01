@@ -49,6 +49,7 @@ class Plugin:
     """Base class. `profile` is the dict loaded from profile.json."""
     id = ""
     label = ""
+    safety = ""          # one short promise about the original files, shown on the game page
 
     def __init__(self, profile):
         self.profile = profile

@@ -90,34 +90,39 @@
           <div id="alerts"></div>
           <div id="taskBox"></div>
 
-          <section class="card folder" id="folderCard" aria-labelledby="folderTitle">
-            <span class="folder-icon" id="folderIcon" aria-hidden="true"></span>
-            <div class="folder-text">
-              <h2 id="folderTitle">Thư mục cài đặt game</h2>
-              <p class="folder-path" id="folderPath"></p>
-              <p class="muted" id="folderHelp"></p>
-            </div>
-            <div class="folder-actions">
-              <button type="button" class="btn" id="folderBtn" data-act="dir"></button>
-              <button type="button" class="btn btn-soft" id="folderOpen" data-act="folder">Mở thư mục</button>
-            </div>
-          </section>
+          <div class="duo">
+            <section class="card folder" id="folderCard" aria-labelledby="folderTitle">
+              <div class="folder-head">
+                <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M3 15l3-9a2 2 0 0 1 2-1.4h8A2 2 0 0 1 18 6l3 9M7 16.5h.01M11 16.5h.01"/></svg></span>
+                <div class="folder-text">
+                  <h2 id="folderTitle">Thư mục cài đặt game</h2>
+                  <p class="folder-state" id="folderState"></p>
+                </div>
+                <div class="folder-actions">
+                  <button type="button" class="btn" id="folderBtn" data-act="dir"></button>
+                  <button type="button" class="btn btn-ghost" id="folderOpen" data-act="folder"></button>
+                </div>
+              </div>
+              <div class="path-box">
+                <p class="folder-path" id="folderPath"></p>
+                <button type="button" class="btn btn-soft btn-sm" id="copyPath" data-act="copy"></button>
+              </div>
+              <ul class="facts" id="facts"></ul>
+            </section>
+
+            <section class="card progress" aria-labelledby="sumTitle">
+              <div class="donut" id="donut" role="img"></div>
+              <div class="progress-info">
+                <h2 id="sumTitle"></h2>
+                <p id="sumSub"></p>
+                <ul class="parts" id="parts"></ul>
+              </div>
+            </section>
+          </div>
 
           <section class="steps" aria-labelledby="stepsTitle">
             <h2 id="stepsTitle" class="sr-only">Hướng dẫn</h2>
             <ol id="stepsList"></ol>
-          </section>
-
-          <section class="card summary" aria-labelledby="sumTitle">
-            <div class="summary-top">
-              <div class="donut" id="donut" role="img"></div>
-              <div class="summary-info">
-                <h2 id="sumTitle">Tổng quan bản dịch</h2>
-                <p class="big-count" id="sumCount"></p>
-                <p class="muted" id="sumSub"></p>
-              </div>
-            </div>
-            <div class="groups" id="groups"></div>
           </section>
 
           <div class="foot-info">
@@ -144,6 +149,14 @@
   </form>
 </dialog>
 
+
+<dialog id="guideDlg" aria-labelledby="guideTitle">
+  <form method="dialog" class="dlg dlg-wide">
+    <h2 id="guideTitle"></h2>
+    <ul class="guide-list" id="guideList"></ul>
+    <div class="dlg-actions"><button class="btn" value="ok">Đã hiểu</button></div>
+  </form>
+</dialog>
 
 <dialog id="settingsDlg" aria-labelledby="setTitle">
   <form method="dialog" class="dlg">

@@ -34,6 +34,14 @@ const IC = {
   circle: '<circle cx="12" cy="12" r="7"/>',
   alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
   copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+  checkCircle: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  open: '<path d="M3 18V6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v2M3 18l2.6-7a1.5 1.5 0 0 1 1.4-1h13.5a1 1 0 0 1 1 1.3L19.4 17a1.5 1.5 0 0 1-1.4 1z"/>',
+  pad: '<path d="M7 7h10a5 5 0 0 1 4.8 6.4l-.7 2.6a2.6 2.6 0 0 1-4.5 1L15 15H9l-1.6 2a2.6 2.6 0 0 1-4.5-1l-.7-2.600A5 5 0 0 1 7 7zM7.500 10v3M6 11.500h3M16 11h.01"/>',
+  disk: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.300 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.300 8-3"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/>',
+  power: '<path d="M12 3v9M7 6.500a8 8 0 1 0 10 0"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 16.500l9 5 9-5"/>',
+  languages: '<path d="M4 5h9M8.500 3v2M11 5c-.8 4-3.500 7-7 8.500M6 9c1.200 2.200 3.200 3.800 5.500 4.500M13 21l4.500-10L22 21M14.500 18h6"/>',
 };
 const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 const store = {
@@ -166,18 +174,64 @@ function renderHero() {
 }
 
 // ---------------------------------------------------------------- overview
-function donut(pct) {
+// one step of the instructions: {icon, title, text, more}; a game the player added has plain strings
+function stepCard(step, i) {
+  const s = typeof step === 'string' ? { text: step } : step;
+  return `<li class="step"><div class="step-top"><span class="step-n">${String(i + 1).padStart(2, '0')}</span>${s.icon && IC[s.icon] ? ic(s.icon) : ''}</div>
+    ${s.title ? `<h3>${esc(s.title)}</h3>` : ''}<p>${esc(s.text)}</p>
+    ${s.more ? `<button type="button" class="step-more" data-act="guide" data-step="${i}" data-id="guide${i}">${esc(s.more.label)} <span aria-hidden="true">→</span></button>` : ''}</li>`;
+}
+
+// The two cards on top: where the game is, and how far its translation is
+function renderFolder(g, s) {
+  const dir = s.game_dir || g.game_dir;
+  const card = $('#folderCard'), found = s.state !== 'nogame' && !!dir, loading = s.state === 'loading';
+  card.classList.toggle('needs', !found && !loading);
+  paint($('#folderState'), loading ? 'Đang kiểm tra…' : found ? `${ic('checkCircle')}Đã tìm thấy game hợp lệ` : `${ic('alert')}Chưa tìm thấy game`);
+  $('#folderPath').textContent = found ? dir : 'Trỏ tới thư mục chứa game để cài Việt hóa';
+  $('#folderPath').title = found ? dir : '';
+  $('#copyPath').hidden = !found;
+  paint($('#copyPath'), `${ic('copy')}Copy`);
+  const fb = $('#folderBtn');
+  fb.textContent = found ? 'Đổi thư mục' : 'Chọn thư mục game';
+  fb.className = 'btn' + (found ? ' btn-text' : '');
+  paint($('#folderOpen'), `${ic('open')}Mở thư mục`);
+  $('#folderOpen').hidden = !found;
+  const facts = [];
+  if (found && s.build) facts.push(['pad', 'Steam Build #' + esc(s.build)]);
+  if (found && s.free_gb != null) facts.push(['disk', `Dung lượng trống: <b>${s.free_gb} GB</b>`]);
+  if (g.safety) facts.push(['shield good', esc(g.safety)]);
+  paint($('#facts'), facts.map(([icon, text]) => {
+    const [name, tone] = icon.split(' ');
+    return `<li${tone ? ` class="${tone}"` : ''}>${ic(name)}<span>${text}</span></li>`;
+  }).join(''));
+}
+
+function renderProgress(g, sum) {
+  const { done, total } = sum.stats;
+  const pct = total ? done / total : 0, whole = total > 0 && done === total;
+  const percent = whole ? 100 : Math.floor(pct * 100);                   // never round an unfinished one up to 100
+  const parts = g.parts || [];
+  const d = $('#donut');
+  paint(d, donut(pct, percent, whole));
+  d.setAttribute('aria-label', `Đã dịch ${percent} phần trăm`);
+  $('#sumTitle').textContent = `Tiến độ dịch: ${percent}%`;
+  $('#sumSub').textContent = !total ? 'Chưa có bản dịch.' : !whole ? 'Bản dịch đang được hoàn thiện.'
+    : parts.length ? `Sẵn sàng cài đặt cho cả ${parts.length} chương.` : 'Sẵn sàng cài đặt.';
+  $('#parts').hidden = !parts.length;
+  paint($('#parts'), parts.map(p => `<li class="${whole ? 'done' : ''}">${esc(p)}${whole ? ic('check') : ''}</li>`).join(''));
+}
+
+function donut(pct, percent, whole) {
   const C = 2 * Math.PI * 52;
   return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs>
     <circle class="trk" cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" stroke-dasharray="${(pct * C).toFixed(1)} ${C.toFixed(1)}"/></svg>
-    <div class="donut-label"><b>${Math.round(pct * 100)}%</b><span>đã dịch</span></div>`;
+    <div class="donut-label"><b>${percent}%</b><span>${whole ? 'Hoàn tất' : 'Đã dịch'}</span></div>`;
 }
 function renderOverview() {
   const g = cur(); if (!g) return;
   const s = st(g.id);
   const sum = S.summary[g.id] || { stats: g.stats, groups: [] };
-  const { done, total } = sum.stats;
-  const pct = total ? done / total : 0;
   const t = S.task && S.task.game === g.id ? S.task : null;
 
   const alerts = [];
@@ -197,30 +251,12 @@ function renderOverview() {
       ? `<div class="task" role="status"><span class="spin" aria-hidden="true"></span><div><strong>${t.kind === 'install' ? 'Đang cài Việt hóa…' : 'Đang gỡ Việt hóa…'}</strong><p class="muted task-step" id="taskStep">${esc(t.step || '')}</p></div></div>` : '';
   }
 
-  // Step 1: the game folder - highlighted until the user has pointed the tool at the game
-  const dir = s.game_dir || g.game_dir;
-  const card = $('#folderCard'), found = s.state !== 'nogame' && !!dir;
-  card.classList.toggle('needs', !found);
-  $('#folderIcon').innerHTML = found ? ic('check') : ic('folder');
-  $('#folderPath').textContent = found ? dir : 'Chưa chọn thư mục game';
-  $('#folderHelp').textContent = found
-    ? 'Đã tìm thấy game. Nếu cài ở nơi khác, bấm “Đổi thư mục”.'
-    : 'Bấm “Chọn thư mục game” rồi trỏ tới thư mục chứa game để có thể cài Việt hóa.';
-  const fb = $('#folderBtn');
-  fb.textContent = found ? 'Đổi thư mục' : 'Chọn thư mục game';
-  fb.className = 'btn' + (found ? ' btn-ghost' : ' btn-lg');
-  $('#folderOpen').hidden = !found;
+  renderFolder(g, s);
+  renderProgress(g, sum);
 
-  const d = $('#donut'); d.innerHTML = donut(pct); d.setAttribute('aria-label', `Đã dịch ${Math.round(pct * 100)} phần trăm`);
-  // Overview shows only the overall result, no per-group / per-string breakdown
-  $('#sumCount').textContent = '';
-  $('#sumSub').textContent = !total ? 'Chưa có bản dịch.' : done === total ? 'Bản dịch đã hoàn thiện.' : 'Bản dịch đang được hoàn thiện.';
-  $('#groups').innerHTML = '';
-
-  // Instructions sit right under the folder card, as numbered steps
-  $('#stepsList').closest('.steps').hidden = !(g.how_to || []).length;       // a game may have no steps
-  $('#stepsList').innerHTML = (g.how_to || []).map((x, i) =>
-    `<li><span class="step-n" aria-hidden="true">${i + 1}</span><span>${esc(x)}</span></li>`).join('');
+  const steps = g.how_to || [];
+  $('#stepsList').closest('.steps').hidden = !steps.length;                 // a game may have no steps
+  paint($('#stepsList'), steps.map(stepCard).join(''));
   $('#manage').innerHTML = g.builtin ? '' : '<button type="button" class="link" data-act="delete">Xóa khỏi danh sách</button>';
 }
 async function loadSummary(id) {
@@ -372,6 +408,17 @@ document.addEventListener('click', async e => {
       return;
     }
     case 'folder': try { await api(`/games/${g.id}/open`, { method: 'POST', body: { what: 'folder' } }); } catch (x) { toast(x.message, true); } return;
+    case 'copy':
+      try { await navigator.clipboard.writeText(st(g.id).game_dir || g.game_dir); toast('Đã chép đường dẫn thư mục game.'); }
+      catch (_) { toast('Không chép được. Hãy bấm “Mở thư mục”.', true); }
+      return;
+    case 'guide': {
+      const { more } = g.how_to[+b.dataset.step];
+      $('#guideTitle').textContent = more.label.replace(/^Xem /, '').replace(/^./, c => c.toUpperCase());
+      $('#guideList').innerHTML = more.items.map(x => `<li>${esc(x)}</li>`).join('');
+      $('#guideDlg').showModal();
+      return;
+    }
     case 'dir': {
       try {
         const r = await api('/pick', { method: 'POST', body: { kind: 'folder', start: g.game_dir } });

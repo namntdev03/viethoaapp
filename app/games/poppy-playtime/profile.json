@@ -10,9 +10,36 @@
   "accent": "#E0313B",
   "summary": "Kinh dị giải đố của Mob Entertainment: cựu nhân viên quay lại nhà máy đồ chơi Playtime Co. (Chương 1 đến 5 và launcher, bản PC Steam).",
   "how_to": [
-    "Thoát game và launcher rồi bấm “Cài Việt hóa”.",
-    "Chương 2 đến 5 là phần tải thêm: nếu tải sau khi đã cài Việt hóa, chỉ cần bấm cài lại.",
-    "Mở game. Trong Cài đặt, lựa chọn English được hiển thị là “Tiếng Việt”; bật Phụ đề để xem lời thoại (phần Cài đặt hiển thị; ở Chương 2 cuộn xuống dưới “giới hạn FPS”). Ở Chương 4 và 5, để ngôn ngữ chữ là English: bản Việt hóa nằm ở lựa chọn đó."
+    {
+      "icon": "power",
+      "title": "Chuẩn bị",
+      "text": "Thoát hẳn game và launcher trước khi bấm cài đặt để tránh xung đột tệp."
+    },
+    {
+      "icon": "layers",
+      "title": "Tải thêm chương",
+      "text": "Chương 2 đến 5 là phần tải thêm. Nếu tải sau khi đã Việt hóa, hoặc cài lại game, hãy bấm cài lại."
+    },
+    {
+      "icon": "languages",
+      "title": "Kích hoạt trong game",
+      "text": "Để ngôn ngữ English (Chương 1 đến 3 hiển thị là “Tiếng Việt”) và bật Phụ đề.",
+      "more": {
+        "label": "Xem hướng dẫn theo chương",
+        "items": [
+          "Chương 1 đến 3: trong Cài đặt, lựa chọn English được hiển thị là “Tiếng Việt”. Bật Phụ đề để xem lời thoại.",
+          "Chương 2: ô Phụ đề nằm ở phần Cài đặt hiển thị, cuộn xuống dưới “giới hạn FPS”.",
+          "Chương 4 và 5: để ngôn ngữ chữ là English, bản Việt hóa nằm ở lựa chọn đó."
+        ]
+      }
+    }
+  ],
+  "parts": [
+    "Ch.1",
+    "Ch.2",
+    "Ch.3",
+    "Ch.4",
+    "Ch.5"
   ],
   "notes": [
     "Dịch menu, cài đặt, nhiệm vụ, bảng hướng dẫn phím, chữ trong ảnh và phụ đề (băng VHS, lời thoại của Poppy, Mommy Long Legs, loa phát thanh) của Chương 1 và 2, cùng chữ trên launcher; giọng nói giữ nguyên tiếng Anh.",

@@ -21,6 +21,7 @@ BASE_PAK = "pakchunk0-WindowsNoEditor.utoc"
 class Plugin(Base):
     id = "grounded"
     label = "Grounded (Unreal IoStore)"
+    safety = "Không sửa tệp gốc"
 
     def paks(self, game_dir):
         return os.path.join(game_dir, PAKS)

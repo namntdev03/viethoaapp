@@ -127,12 +127,21 @@ def public_profile(p):
         "id": p["id"], "name": p["name"], "plugin": p["plugin"], "plugin_label": pl.label,
         "accent": p.get("accent", "#22C55E"), "summary": p.get("summary", ""),
         "how_to": p.get("how_to", []), "notes": p.get("notes", []),
+        "parts": p.get("parts", []), "safety": pl.safety,
         "builtin": p["_builtin"], "game_dir": d, "steam_appid": p.get("steam_appid", ""),
         # a released app has no translation table: the numbers come with the package description
         "stats": pl.data.stats() or t.stats(), "options": p.get("options", {}),
         "has_art": bool(registry.steam_art(p.get("steam_appid"), "hero")
                         or registry.steam_art(p.get("steam_appid"), "capsule")),
     }
+
+
+def free_gb(folder):
+    """Whole gigabytes left on the drive holding `folder` (whole, so the page is not redrawn at every poll)."""
+    try:
+        return int(shutil.disk_usage(folder).free // 2 ** 30)
+    except OSError:
+        return None
 
 
 def pick_path(kind, start=None):
@@ -213,6 +222,8 @@ class Api:
                    "detail": "Chưa tìm thấy game", "note": "", "build": ""}
             if d:
                 out.update(pl.status(d))
+                out["build"] = out.get("build") or registry.steam_build_id(d, p.get("steam_appid"))
+                out["free_gb"] = free_gb(d)
                 out["patched"] = out["state"] == "patched"      # stays known while the game is running
                 out["running"] = pl.running()
                 if out["running"]:

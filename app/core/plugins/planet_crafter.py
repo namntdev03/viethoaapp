@@ -76,6 +76,7 @@ def _new_object(f, e, text):
 class Plugin(Base):
     id = "planet_crafter"
     label = "The Planet Crafter (Unity)"
+    safety = "Gỡ về đúng bản gốc"
 
     def __init__(self, profile):
         super().__init__(profile)

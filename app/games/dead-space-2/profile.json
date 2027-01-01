@@ -9,8 +9,21 @@
   "accent": "#38A9E6",
   "summary": "Kinh dị sinh tồn không gian của Visceral Games (bản PC Steam).",
   "how_to": [
-    "Thoát game rồi bấm “Cài Việt hóa”.",
-    "Mở game: menu và toàn bộ chữ trong game sẽ hiện tiếng Việt, không cần chọn ngôn ngữ."
+    {
+      "icon": "power",
+      "title": "Chuẩn bị",
+      "text": "Thoát hẳn game trước khi bấm cài đặt để tránh xung đột tệp."
+    },
+    {
+      "icon": "download",
+      "title": "Cài Việt hóa",
+      "text": "Bấm “Cài Việt hóa”. Nếu Steam cập nhật hoặc xác minh tệp game, hãy bấm cài lại."
+    },
+    {
+      "icon": "languages",
+      "title": "Kích hoạt trong game",
+      "text": "Mở game: menu và chữ trong game hiện tiếng Việt, không cần chọn ngôn ngữ."
+    }
   ],
   "notes": [
     "Dịch ~6.200 chuỗi (menu, thoại, mô tả, nhật ký văn bản) và thêm chữ có dấu vào font của game.",

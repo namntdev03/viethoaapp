@@ -10,6 +10,23 @@
   "translation": "strings_vi.csv",
   "accent": "#B3202A",
   "summary": "Kinh dị sinh tồn của Capcom: chuyên viên phân tích FBI Grace Ashcroft và Leon S. Kennedy quay lại Raccoon City (bản PC Steam, RE Engine).",
+  "how_to": [
+    {
+      "icon": "power",
+      "title": "Chuẩn bị",
+      "text": "Thoát hẳn game trước khi bấm cài đặt để tránh xung đột tệp."
+    },
+    {
+      "icon": "download",
+      "title": "Cài Việt hóa",
+      "text": "Bấm “Cài Việt hóa”. Nếu máy chưa có REFramework, app hỏi bạn trước rồi mới cài kèm."
+    },
+    {
+      "icon": "languages",
+      "title": "Kích hoạt trong game",
+      "text": "Để ngôn ngữ chữ là English. Bấm Insert nếu cần mở menu REFramework."
+    }
+  ],
   "notes": [
     "Dịch toàn bộ ~6.400 câu: menu, hướng dẫn, vật phẩm, tài liệu, phụ đề và chú thích âm thanh; giọng nói giữ nguyên tiếng Anh. Trong game để ngôn ngữ chữ là English.",
     "Tên riêng và tên tổ chức (The Connections, ARK, Elpis, BSAA…) giữ nguyên; lời bài hát cuối game và danh sách người làm game giữ nguyên tiếng Anh.",

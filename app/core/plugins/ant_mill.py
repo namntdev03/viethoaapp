@@ -216,6 +216,7 @@ def _write(path, data):
 class Plugin(Base):
     id = "ant_mill"
     label = "Ant Mill Inc (Unity)"
+    safety = "Sao lưu gốc tự động"
 
     def __init__(self, profile):
         super().__init__(profile)

@@ -124,6 +124,7 @@ def guard_structure(orig_path, new_path, fmt, translations):
 class Plugin(Base):
     id = "text_table"
     label = "Tệp văn bản (JSON / properties)"
+    safety = "Sao lưu gốc tự động"
 
     def __init__(self, profile):
         super().__init__(profile)

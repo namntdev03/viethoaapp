@@ -21,6 +21,7 @@ EXES = ("UnderTheWaves.exe", "UnderTheWaves-Win64-Shipping.exe")
 class Plugin(Base):
     id = "under_the_waves"
     label = "Under The Waves (Unreal pak)"
+    safety = "Không sửa tệp gốc"
 
     def paks(self, game_dir):
         return os.path.join(game_dir, PAKS)

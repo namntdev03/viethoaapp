@@ -14,6 +14,7 @@ engine.sha256 = cached_sha256               # skip re-hashing unchanged 38 MB fi
 class Plugin(Base):
     id = "leaf_it_alone"
     label = "Leaf it Alone (Unity I2)"
+    safety = "Sao lưu gốc tự động"
 
     def __init__(self, profile):
         super().__init__(profile)

@@ -53,6 +53,7 @@ EXES = ("Poppy_Playtime.exe", "Poppy_Playtime-Win64-Shipping.exe",
 class Plugin(Base):
     id = "poppy_playtime"
     label = "Poppy Playtime (Unreal pak)"
+    safety = "Không sửa tệp gốc"
 
     def valid_dir(self, d):
         return bool(d) and os.path.isfile(os.path.join(d, PAKS, BASE_PAK))
