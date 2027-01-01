@@ -1,6 +1,6 @@
 {
   "id": "poppy-playtime",
-  "name": "Poppy Playtime - Chương 1, 2 và 3",
+  "name": "Poppy Playtime - Chương 1 đến 5",
   "plugin": "poppy_playtime",
   "steam_appid": "1721470",
   "install_dir": "Poppy Playtime",
@@ -8,15 +8,16 @@
   "process_exe": "Poppy_Playtime-Win64-Shipping.exe",
   "translation": "strings_vi.csv",
   "accent": "#E0313B",
-  "summary": "Kinh dị giải đố của Mob Entertainment: cựu nhân viên quay lại nhà máy đồ chơi Playtime Co. (Chương 1, 2, 3 và launcher, bản PC Steam).",
+  "summary": "Kinh dị giải đố của Mob Entertainment: cựu nhân viên quay lại nhà máy đồ chơi Playtime Co. (Chương 1 đến 5 và launcher, bản PC Steam).",
   "how_to": [
     "Thoát game và launcher rồi bấm “Cài Việt hóa”.",
-    "Chương 2 và 3 là phần tải thêm: nếu tải sau khi đã cài Việt hóa, chỉ cần bấm cài lại.",
-    "Mở game. Trong Cài đặt, lựa chọn English được hiển thị là “Tiếng Việt”; bật Phụ đề để xem lời thoại (phần Cài đặt hiển thị; ở Chương 2 cuộn xuống dưới “giới hạn FPS”)."
+    "Chương 2 đến 5 là phần tải thêm: nếu tải sau khi đã cài Việt hóa, chỉ cần bấm cài lại.",
+    "Mở game. Trong Cài đặt, lựa chọn English được hiển thị là “Tiếng Việt”; bật Phụ đề để xem lời thoại (phần Cài đặt hiển thị; ở Chương 2 cuộn xuống dưới “giới hạn FPS”). Ở Chương 4 và 5, để ngôn ngữ chữ là English: bản Việt hóa nằm ở lựa chọn đó."
   ],
   "notes": [
     "Dịch menu, cài đặt, nhiệm vụ, bảng hướng dẫn phím, chữ trong ảnh và phụ đề (băng VHS, lời thoại của Poppy, Mommy Long Legs, loa phát thanh) của Chương 1 và 2, cùng chữ trên launcher; giọng nói giữ nguyên tiếng Anh.",
     "Chương 3: dịch menu, cài đặt, nhiệm vụ, ghi chú và phụ đề; chữ vẽ sẵn trên tranh và biển trong màn giữ nguyên tiếng Anh.",
+    "Chương 4 và 5: dịch menu, cài đặt, nhiệm vụ, vật phẩm, ghi chú, băng và phụ đề; danh đề, chữ vẽ sẵn trên tranh và biển trong màn giữ nguyên tiếng Anh.",
     "Tên riêng và tên chương được giữ nguyên. Hai từ “Repair” và “Escape” người chơi phải tự gõ nên giữ tiếng Anh. Chữ nằm sẵn trong video (hướng dẫn GrabPack, video luật các trò chơi ở Chương 2) và biển hiệu trang trí trong màn cũng giữ nguyên.",
     "Chỉ thêm các tệp AAA_VietHoaGame_P vào thư mục Paks; không sửa tệp gốc, file lưu, thành tựu hay lối chơi.",
     "Chương 2 bản gốc ẩn mất ô Phụ đề và Ngôn ngữ trong Cài đặt; bản Việt hóa hiện lại hai ô này. Bấm “Mặc định” hoặc chọn ngôn ngữ cũng giữ phụ đề bật. Bản game gốc chỉ có phụ đề ở một phần Chương 2 (đoạn đầu gặp Poppy, loa phát thanh, băng TV, màn Mommy xuất hiện); phim mở đầu và phần lớn lời của Mommy trong các trò chơi không có phụ đề. Nếu gỡ Việt hóa khi đang bật phụ đề, phụ đề tiếng Anh vẫn bật và không còn ô để tắt: hãy bỏ tích trước khi gỡ.",

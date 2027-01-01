@@ -27,7 +27,7 @@ import ue_pak  # noqa: E402
 
 GAME_DATA = os.path.join(ROOT, "app", "games", "poppy-playtime")
 DATA = {name: name.encode() * 50 for name in
-        ("chapter1.pak", "chapter2.pak", "chapter3.pak", "launcher.pak", "launcher.utoc", "launcher.ucas")}
+        ("chapter1.pak", "chapter2.pak", "chapter3.pak", "chapter4.pak", "chapter5.pak", "chapter5.utoc", "chapter5.ucas", "launcher.pak", "launcher.utoc", "launcher.ucas")}
 ORIGINAL = {os.path.join(poppy.PAKS, poppy.BASE_PAK): b"chapter",
             os.path.join(poppy.LAUNCHER_PAKS, poppy.LAUNCHER_BASE): b"launcher"}
 
@@ -97,6 +97,21 @@ class Poppy(Case):
         p.restore(self.game, self.logs.append)
         self.assertEqual(self.tree(), {**ORIGINAL, os.path.relpath(base, self.game): b"three"})
 
+    def test_chapters_four_and_five_are_patched_where_installed_and_removed_again(self):
+        p = self.plugin()
+        bases = {os.path.join(self.game, poppy.CHAPTER4_PAKS, poppy.CHAPTER4_BASE): b"four",
+                 os.path.join(self.game, poppy.CHAPTER5_PAKS, poppy.CHAPTER5_BASE): b"five"}
+        for base, data in bases.items():
+            write(base, data)
+        p.install(self.game, self.logs.append)
+        self.assertEqual(p.status(self.game)["state"], "patched")
+        for folder, name in ((poppy.CHAPTER4_PAKS, "chapter4.pak"), (poppy.CHAPTER5_PAKS, "chapter5.pak"),
+                             (poppy.CHAPTER5_PAKS, "chapter5.utoc"), (poppy.CHAPTER5_PAKS, "chapter5.ucas")):
+            added = os.path.join(self.game, folder, "AAA_VietHoaGame_P" + os.path.splitext(name)[1])
+            self.assertEqual(read(added), DATA[name])
+        p.restore(self.game, self.logs.append)
+        self.assertEqual(self.tree(), {**ORIGINAL, **{os.path.relpath(b, self.game): d for b, d in bases.items()}})
+
     def test_an_old_or_half_installed_patch_is_reported_and_replaced(self):
         p = self.plugin()
         write(os.path.join(self.game, poppy.PAKS, "AAA_VietHoaGame_P.pak"), b"old")
@@ -138,7 +153,7 @@ class PoppyData(unittest.TestCase):
     def rows(self, chapter=1):
         with open(os.path.join(GAME_DATA, "strings_vi.csv"), encoding="utf-8-sig", newline="") as f:
             return [r for r in csv.DictReader(f)
-                    if (int(r["term"][2]) if r["term"].startswith(("ch2/", "ch3/")) else 1) == chapter]
+                    if (int(r["term"][2]) if r["term"].startswith(("ch2/", "ch3/", "ch4/", "ch5/")) else 1) == chapter]
 
     def chapter(self, name="chapter1.pak"):
         pak = ue_pak.Pak(os.path.join(GAME_DATA, "data", name))
@@ -166,6 +181,53 @@ class PoppyData(unittest.TestCase):
             en, vi = r["english"], r["vietnamese"]
             self.assertTrue(vi.strip(), r["term"])
             self.assertEqual(sorted(token.findall(en)), sorted(token.findall(vi)), r["term"])
+
+    def test_chapters_four_and_five_keep_tags_and_variables(self):
+        rows = self.rows(4) + self.rows(5)
+        self.assertEqual((len(self.rows(4)), len(self.rows(5))), (2090, 1759))
+        self.assertEqual(len({r["term"] for r in rows}), len(rows))
+        # as above, but a [sound cue] is translated too: only the brackets themselves have to stay
+        token = re.compile(r"<[^>]*>|\{[^}]*\}|\r\n|\n|%\w|\t|\[|\]")
+        for r in rows:
+            en, vi = r["english"], r["vietnamese"]
+            self.assertTrue(vi.strip(), r["term"])
+            self.assertEqual(sorted(token.findall(en)), sorted(token.findall(vi)), r["term"])
+
+    def test_the_shipped_paks_hold_chapters_four_and_five(self):
+        for number, project, fonts, targets in (
+                (4, "ch4_pro", "Plugins/PoppyPlugin/Content/UI/Foundation/Fonts", ("Game",)),
+                (5, "ch5_pro", "Plugins/PoppySDK/MobUI/Content/UI_ch4/Foundation/Fonts", ("Game", "Dialogue"))):
+            files = self.chapter("chapter%d.pak" % number)
+            faces = [f"{project}/{fonts}/VCROSDMonoRUS/vcrosdmonorus_vhsicons.ufont",
+                     f"{project}/{fonts}/VideoTypeAdjusted/VideotypeAdjusted.ufont"]
+            tables = {t: f"{project}/Content/Localization/{t}/en/{t}.locres" for t in targets}
+            self.assertEqual(sorted(files), sorted(faces + list(tables.values())))
+            shown = {}
+            for target, path in tables.items():
+                for namespace, key, text in ue_locres.Locres(files[path]).items():
+                    shown[f"ch{number}/{target}/{namespace}/{key}"] = text
+            for r in self.rows(number):
+                self.assertEqual(shown[r["term"]], r["vietnamese"], r["term"])
+            for path in faces:
+                data = files[path]
+                if number == 5:                         # Chapter 5 stores a font behind its length
+                    data, tail = poppy_font.unwrap(data)
+                    self.assertTrue(tail, path)
+                font = TTFont(io.BytesIO(data))
+                glyphs, cmap = font.getGlyphSet(), font.getBestCmap()
+                self.assertEqual([c for c in poppy_font.LETTERS if ord(c) not in cmap], [], path)
+                bounds = {}
+                for c in "go":
+                    pen = BoundsPen(glyphs)
+                    glyphs[cmap[ord(c)]].draw(pen)
+                    bounds[c] = pen.bounds[1]
+                self.assertLess(bounds["g"], bounds["o"], path)         # a g with a tail, not a 9
+
+    def test_chapter_five_ships_the_empty_container_its_pak_needs(self):
+        toc = read(os.path.join(GAME_DATA, "data", "chapter5.utoc"))
+        self.assertEqual((toc[:16], toc[16], len(toc)), (b"-==--==--==--==-", 8, 144))
+        self.assertEqual(struct.unpack_from("<III", toc, 20), (144, 0, 0))      # header size, no chunks, no blocks
+        self.assertEqual(read(os.path.join(GAME_DATA, "data", "chapter5.ucas")), b"")
 
     def test_the_shipped_pak_holds_the_translation(self):
         files = self.chapter()

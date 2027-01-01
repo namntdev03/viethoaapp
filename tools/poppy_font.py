@@ -8,6 +8,7 @@ on its own 100-unit grid; Pixellari (Chapter 3) is a second pixel face on a 64-u
 """
 import io
 import math
+import struct
 import unicodedata
 
 from fontTools.pens.boundsPen import BoundsPen
@@ -400,11 +401,24 @@ class Pixel(Face):
             corners = [q for k, q in enumerate(loop)
                        if (q[0] - loop[k - 1][0]) * (loop[(k + 1) % len(loop)][1] - q[1])
                        != (q[1] - loop[k - 1][1]) * (loop[(k + 1) % len(loop)][0] - q[0])]
-            rec.moveTo((corners[0][0] * self.cell, corners[0][1] * self.cell))
+            rec.moveTo((round(corners[0][0] * self.cell), round(corners[0][1] * self.cell)))
             for x, y in corners[1:]:
-                rec.lineTo((x * self.cell, y * self.cell))
+                rec.lineTo((round(x * self.cell), round(y * self.cell)))
             rec.closePath()
         return rec
+
+
+# ---- Videotype (the tape face of Chapters 4 and 5) ---------------------------------------------------------
+class PixelVideo(Pixel):
+    """the grid of VCR OSD with bigger cells, its letters one cell further left and one lower: shift them onto VCR's
+    cells, compose as there, and shift back"""
+    cell, columns, rows = 1365 / 12, range(-1, 12), range(-5, 20)
+
+    def pixels(self, ch):
+        return {(x + 1, y + 1) for x, y in super().pixels(ch)}
+
+    def draw(self, px):
+        return super().draw({(x - 1, y - 1) for x, y in px})
 
 
 # ---- the second pixel face (Pixellari, Chapter 3) -----------------------------------------------------------
@@ -466,9 +480,20 @@ class PixelSmall(Pixel):
                 for i, c in enumerate(row) if c == "#"}
 
 
+def unwrap(data):
+    """Chapter 5 keeps a face as its length, the font, then a few more bytes -> (font, those bytes)"""
+    n, = struct.unpack_from("<I", data)
+    return data[4:4 + n], data[4 + n:]
+
+
+def wrap(font, tail):
+    return struct.pack("<I", len(font)) + font + tail
+
+
 def extend(data, pixel=False):
-    """pixel: False for an outline face, True for VCR OSD, "pixellari" for Chapter 3's menu face"""
-    face = (PixelSmall if pixel == "pixellari" else Pixel if pixel else Outline)(data)
+    """pixel: False for an outline face, True for VCR OSD, "pixellari" for Chapter 3's menu face, "video" for
+    the tape face of Chapters 4 and 5"""
+    face = {"pixellari": PixelSmall, "video": PixelVideo, True: Pixel, False: Outline}[pixel](data)
     if not pixel:
         face.measure()
     glyphs = []

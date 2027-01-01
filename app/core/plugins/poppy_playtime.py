@@ -1,4 +1,4 @@
-"""Poppy Playtime, Chapters 1 to 3 and the Playtime launcher (PC / Steam 1721470, Unreal Engine 4.27 and 5):
+"""Poppy Playtime, Chapters 1 to 5 and the Playtime launcher (PC / Steam 1721470, Unreal Engine 4.27 and 5):
 Vietnamese text.
 
 Nothing in the game is modified. "_P" patch files are added next to the game's own containers:
@@ -9,6 +9,10 @@ Nothing in the game is modified. "_P" patch files are added next to the game's o
       the same for Chapter 2, plus the font of its 3D signs (skipped while the chapter is not downloaded)
 * PoppyPlaytime_Chapter3/Playtime_Chapter3/Content/Paks/AAA_VietHoaGame_P.pak
       Chapter 3's language file and pixel fonts (skipped while the chapter is not downloaded)
+* Playtime_Chapter4/ch4_pro/Content/Paks/AAA_VietHoaGame_P.pak
+      the same for Chapter 4: language files and the two tape-recorder fonts
+* Chapter5/ch5_pro/Content/Paks/AAA_VietHoaGame_P.{pak,utoc,ucas}
+      the same for Chapter 5, whose engine ignores the pak without the (empty) pair beside it
 * PlaytimeLauncher/PlaytimeLauncher/Content/Paks/AAA_VietHoaGame_P.{pak,utoc,ucas}
       the launcher's own words and font (skipped when the launcher is not installed)
 
@@ -26,15 +30,23 @@ CHAPTER2_PAKS = os.path.join("WindowsNoEditor", "Playtime_Prototype4", "Content"
 CHAPTER2_BASE = "Playtime_Prototype4-WindowsNoEditor.pak"
 CHAPTER3_PAKS = os.path.join("PoppyPlaytime_Chapter3", "Playtime_Chapter3", "Content", "Paks")
 CHAPTER3_BASE = "pakchunk0-Windows.pak"
+CHAPTER4_PAKS = os.path.join("Playtime_Chapter4", "ch4_pro", "Content", "Paks")
+CHAPTER4_BASE = "ch4_pro-Windows.pak"
+CHAPTER5_PAKS = os.path.join("Chapter5", "ch5_pro", "Content", "Paks")
+CHAPTER5_BASE = "ch5_pro-Windows.pak"
 LAUNCHER_PAKS = os.path.join("PlaytimeLauncher", "PlaytimeLauncher", "Content", "Paks")
 LAUNCHER_BASE = "PlaytimeLauncher-Windows.utoc"
 CHAPTER_FILES = (("chapter1.pak", PAKS, NAME + ".pak"),)
 CHAPTER2_FILES = (("chapter2.pak", CHAPTER2_PAKS, NAME + ".pak"),)
 CHAPTER3_FILES = (("chapter3.pak", CHAPTER3_PAKS, NAME + ".pak"),)
+CHAPTER4_FILES = (("chapter4.pak", CHAPTER4_PAKS, NAME + ".pak"),)
+# Chapter 5's engine only mounts a patch pak that has a container pair of the same name, empty as it is
+CHAPTER5_FILES = tuple(("chapter5." + ext, CHAPTER5_PAKS, f"{NAME}.{ext}") for ext in ("pak", "utoc", "ucas"))
 LAUNCHER_FILES = tuple(("launcher." + ext, LAUNCHER_PAKS, f"{NAME}.{ext}") for ext in ("pak", "utoc", "ucas"))
 EXES = ("Poppy_Playtime.exe", "Poppy_Playtime-Win64-Shipping.exe",
         "Playtime_Prototype4.exe", "Playtime_Prototype4-Win64-Shipping.exe",
         "Playtime_Chapter3.exe", "Playtime_Chapter3-Win64-Shipping.exe",
+        "ch4_pro-Win64-Shipping.exe", "ch5_pro-Win64-Shipping.exe",
         "PlaytimeLauncher.exe", "PlaytimeLauncher-Win64-Shipping.exe")
 
 
@@ -55,6 +67,10 @@ class Plugin(Base):
             wanted += CHAPTER2_FILES
         if os.path.isfile(os.path.join(game_dir, CHAPTER3_PAKS, CHAPTER3_BASE)):
             wanted += CHAPTER3_FILES
+        if os.path.isfile(os.path.join(game_dir, CHAPTER4_PAKS, CHAPTER4_BASE)):
+            wanted += CHAPTER4_FILES
+        if os.path.isfile(os.path.join(game_dir, CHAPTER5_PAKS, CHAPTER5_BASE)):
+            wanted += CHAPTER5_FILES
         if os.path.isfile(os.path.join(game_dir, LAUNCHER_PAKS, LAUNCHER_BASE)):
             wanted += LAUNCHER_FILES
         return [(source, os.path.join(game_dir, folder, name)) for source, folder, name in wanted]
@@ -123,7 +139,8 @@ class Plugin(Base):
         if self.running():
             raise PatchError("Game đang chạy. Hãy thoát game (và launcher) rồi thử lại.")
         removed = 0
-        for _, folder, name in CHAPTER_FILES + CHAPTER2_FILES + CHAPTER3_FILES + LAUNCHER_FILES:  # and leftovers
+        for _, folder, name in (CHAPTER_FILES + CHAPTER2_FILES + CHAPTER3_FILES + CHAPTER4_FILES + CHAPTER5_FILES
+                                 + LAUNCHER_FILES):  # and leftovers
             dst = os.path.join(game_dir, folder, name)
             for path in (dst, dst + ".tmp"):
                 if os.path.isfile(path):

@@ -11,6 +11,8 @@ Launcher (UE 5, IoStore) -> data/launcher.pak + .utoc + .ucas
   Game.locres (en, vi)        the chapter select screen
   VCR_OSD_MONO font face      rebuilt with Vietnamese letters, same size as before so the package needs no change
 
+Chapters 3, 4 and 5 are built by poppy3_build.py and poppy45_build.py.
+
 Sources come from work/poppy (extracted with poppy_pak.py and work/poppy/launcher/dump.py).
 """
 import csv
@@ -32,6 +34,7 @@ from PIL import Image, ImageDraw, ImageFont       # noqa: E402
 import iostore_write                              # noqa: E402
 import poppy2_build
 import poppy3_build                               # noqa: E402
+import poppy45_build                              # noqa: E402
 import poppy_font                                 # noqa: E402
 import poppy_textures                             # noqa: E402
 import poppy_vi as VI                             # noqa: E402
@@ -444,6 +447,7 @@ def main():
                                             compress_level=1))
     third, out["chapter3.pak"], lines = poppy3_build.build()
     rows.extend(("ch3/" + key, en, vi) for key, en, vi in lines)
+    rows += poppy45_build.write_all()                  # chapter4.pak and chapter5.pak
 
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(os.path.join(APP, "data"), exist_ok=True)
